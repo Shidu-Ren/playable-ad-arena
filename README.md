@@ -2,13 +2,7 @@
 
 [Read the essay](https://shidu-ren.github.io/playable-ad-arena/) · [Figure 1](https://shidu-ren.github.io/playable-ad-arena/#opus-hidden-progress) · [Watch the 41-second demo](https://shidu-ren.github.io/playable-ad-arena/assets/playbook-demo.mp4)
 
-A visual essay about the OpenRSI × FunPlus playable ad project. Try one matchup, adjust the audience mix, then inspect how the same model’s predictions changed across ten revisions to its written instructions.
-
-## Reading the figures
-
-The opening matchup and the revision history come from the project. The audience mix example uses illustrative rates. The juice stand drawings propose creative tests. They have no measured outcomes.
-
-Figure 1 compares All Dev with Clean Dev. Figure 6 compares Opus 5.5 with GPT-6.2 Sol. Hover, tap or use the arrow keys to check each revision while the peak labels stay fixed. The flow diagram compares predictions on the same hidden matchups and only displays aggregate results.
+The original OpenRSI × FunPlus article with an interactive opening matchup and linked charts. Figure 1 compares All Dev with Clean Dev. Figure 4 compares Opus 5.5 with GPT-6.2 Sol. Hover, tap or use the arrow keys to inspect each revision.
 
 ## Site
 

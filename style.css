@@ -162,3 +162,20 @@ h1{letter-spacing:-.036em}.dateline,.stepid,.eyebrow,.tag,figcaption b{font-fami
 @media print{.hoverrow{display:none}.panel{break-inside:avoid}}
 
 .opening{container-type:inline-size}h1{font-size:min(10.3cqw,60px);line-height:1.11;white-space:nowrap}
+
+.links{display:flex;flex-wrap:wrap;gap:5px 17px;margin-top:18px;font-size:15px}
+.links a{color:var(--accent);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links small{color:var(--sub)}
+.overview-copy ul{padding-left:1.1em}
+.overview-copy li{margin-bottom:.65em}
+.overview-copy li::marker{color:var(--accent)}
+.overview-copy strong{font-weight:620}
+#next,#notes h3{scroll-margin-top:70px}
+blockquote{margin:32px 0;padding-left:23px;border-left:2px solid var(--accent);font:21px/1.5 Fraunces,serif}
+.quote-source,.editor-note{font:16px/1.45 Source,sans-serif;color:var(--sub)}
+.keyline p,.loop>p{font-size:16px;color:var(--sub);margin:0;flex-basis:100%}
+.loop>p{margin:10px 0 24px}
+.loop .sealed{max-width:32%}
+#notes{padding-bottom:8px}
+@media(min-width:966px){.contents a{display:flex;align-items:baseline;padding-right:10px}}

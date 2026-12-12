@@ -64,22 +64,6 @@ pick();
 for (const b of $$('.choices button')) b.onclick = () => pick(b.dataset.choice);
 $('#reset').onclick=()=>{pick(); $('#duel').currentTime=0; $('.choices button').focus({preventScroll:true})};
 
-// Illustrative percentages only. The slider varies the delivery mix, never the rates.
-function mix() {
-  const x = Number($('#mixRange').value);
-  const a = 20 + .4*x, b = 15 + .4*(100-x);
-  for (const [label,weight,rate] of [['A',x,a],['B',100-x,b]]) {
-    $('#weight'+label).textContent=weight+'%';
-    $('#rate'+label).style.width=rate/65*100+'%';
-    $('#out'+label).textContent=+rate.toFixed(1)+'%';
-  }
-  const diff = +Math.abs(a-b).toFixed(1);
-  $('#whowins').textContent= (a>b?'A':'B') + (' leads by '+diff+' pp');
-  $('#matchMix').textContent = x===50?'Restore original mix':'Match the audiences';
-}
-$('#mixRange').oninput=mix;
-$('#matchMix').onclick=()=>{$('#mixRange').value=$('#mixRange').value==='50'?20:50;mix()};
-mix();
 const replay = () => {
   const el=$('#cycle');
   el.classList.remove('running');
@@ -88,15 +72,6 @@ const replay = () => {
 };
 $('#replay').onclick=replay;
 new IntersectionObserver(([e])=>{if(e.isIntersecting)replay()},{threshold:.4}).observe($('#cycle'));
-function buttons(selector,onSelect) {
-  const controls=$$(selector+' button');
-  controls.forEach((btn,i)=>btn.addEventListener('click',()=>{
-    controls.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-    onSelect(i);
-  }));
-}
-buttons('#lab .tabs', n=>$$('.idea').forEach((d,i)=>d.hidden=i!==n));
-
 // Show measured scores with a shared cursor. The peak labels stay fixed.
 for (const figure of $$('.curves')) {
   const grid = figure.querySelector('.viz-grid');
@@ -185,34 +160,3 @@ for (const figure of $$('.curves')) {
   new IntersectionObserver(([e])=>{if(e.isIntersecting && !locked && current<0)play()},{threshold:.14}).observe(grid);
   reset();
 }
-
-
-// Shares of hidden matchups, ordered by joint correctness: 11, 10, 01, 00.
-const changes=[[0,10,37,8,40,15],[7,8,60,5,11,24],[9,10,69,8,8,15]];
-function ribbons(i){
-  const [before,after,stable,lost,gained,missed]=changes[i];
-  const left=stable+lost,right=stable+gained;
-  const labels=['Both correct','New misses','Recovered','Both missed'];
-  const colors=['#80aca1','#d66733','#236a6d','#c9c1b1'];
-  const fmt=(n,p)=>`<span>${ver(n)} <b>${p}%</b> correct</span>`;
-  $('#changes .endpoints').innerHTML=fmt(before,left)+fmt(after,right);
-  const band=(a,b,size,k)=>{
-    const from=a*2+(a>=left?12:0),to=b*2+(b>=right?12:0),h=size*2;
-    return `<path d="M8 ${from} C245 ${from} 355 ${to} 592 ${to}v${h}C355 ${to+h} 245 ${from+h} 8 ${from+h}Z" fill="${colors[k]}" opacity="${k===0||k===3?.42:.92}"/><path stroke="${colors[k]}" stroke-width="8" d="M4 ${from}v${h} M596 ${to}v${h}"/>`;
-  };
-  const el=$('.rivers');
-  el.innerHTML=`<svg viewBox="0 0 600 212" aria-hidden="true">${band(0,0,stable,0)}${band(left+gained,right+lost,missed,3)}${band(stable,right,lost,1)}${band(left,stable,gained,2)}</svg>`;
-  $('.counts').innerHTML=[stable,lost,gained,missed].map((p,k)=>`<span style="--tone:${colors[k]}"><b>${p}%</b>${labels[k]}</span>`).join('');
-  if(!reduced.matches) el.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:590,easing:'ease-out'});
-}
-buttons('.changes',ribbons);
-ribbons(2);
-
-
-// Source notes link directly to the experimental protocol.
-function openProtocol() {
-  if (location.hash === '#protocol') $('#protocol').open = true;
-}
-window.addEventListener('hashchange', openProtocol);
-openProtocol();
-
