@@ -158,3 +158,35 @@ pauseArt.onclick = () => {
   const paused = $('#lab').classList.toggle('paused');
   pauseArt.textContent = paused ? 'Resume motion' : 'Pause motion';
 };
+
+// Figure 2. Emphasize one transition without exposing individual ad IDs.
+const trace = $('#research-round');
+const rows = Array.from(trace.querySelectorAll('.dot-legend button'));
+const groups = trace.querySelectorAll('.dot-field g');
+let selectedRow = null;
+function highlight(row) {
+  for (const group of groups) {
+    group.classList.toggle('dim', Boolean(row && group.dataset.status !== row.dataset.status));
+  }
+}
+function selectRow(row) {
+  selectedRow = row;
+  for (const button of rows) button.setAttribute('aria-pressed', String(button === row));
+  highlight(row);
+}
+for (const row of rows) {
+  row.onpointerenter = e => { if (e.pointerType === 'mouse') highlight(row); };
+  row.onpointerleave = () => highlight(selectedRow);
+  row.onclick = () => selectRow(row === selectedRow ? null : row);
+  row.onkeydown = e => { if (e.key === 'Escape') selectRow(null); };
+}
+if (!reduced.matches) {
+  const reveal = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    reveal.disconnect();
+    trace.querySelectorAll('.dot-field circle').forEach((dot,i) => {
+      dot.animate([{opacity:0},{opacity:1}], {duration:200,delay:3*i,fill:'backwards'});
+    });
+  }, {threshold:.35});
+  reveal.observe(trace.querySelector('.dot-field'));
+}
