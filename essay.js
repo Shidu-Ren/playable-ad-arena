@@ -1,8 +1,6 @@
 'use strict';
 const $ = q => document.querySelector(q);
 const $$ = q => Array.from(document.querySelectorAll(q));
-const zh = document.documentElement.lang.startsWith('zh');
-const t = (english, chinese) => zh ? chinese : english;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const ver = i => 'v' + String(i).padStart(2, '0');
 const toc = $$('.contents a');
@@ -26,14 +24,11 @@ function readPosition() {
 window.addEventListener('scroll',readPosition,{passive:true});
 window.addEventListener('resize',readPosition);
 window.addEventListener('load',readPosition);
-$$('.language a').forEach(a=>a.addEventListener('click',()=>{
-  a.hash = activeSection < 0 ? location.hash : toc[activeSection].hash;
-}));
 function shortLoop(video,button) {
   let requested = !reduced.matches, onScreen = false;
   const update = () => {
     button.classList.toggle('play',video.paused);
-    button.setAttribute('aria-label',video.paused ? t('Play clips','播放片段') : t('Pause clips','暂停片段'));
+    button.setAttribute('aria-label',video.paused ? '播放片段' : '暂停片段');
   };
   const sync = () => {
     if (requested && onScreen && !document.hidden) video.play().catch(update);
@@ -62,8 +57,8 @@ function pick(choice) {
     btn.querySelector('i').textContent = !answered?'↗':(a==='A'?'✓':'');
   }
   $('#answer').textContent = !answered ? intro : (choice==='A'
-    ? t('You picked the winner. A led by 23.9 pp.','你选中了。A 的互动率高出 23.9 个百分点。')
-    : t('You picked B, as v07 did. A led by 23.9 pp.','你和 v07 都选了 B。A 的互动率高出 23.9 个百分点。'));
+    ? '你选中了。A 的互动率高出 23.9 个百分点。'
+    : '你和 v07 都选了 B。A 的互动率高出 23.9 个百分点。');
 }
 pick();
 for (const b of $$('.choices button')) b.onclick = () => pick(b.dataset.choice);
@@ -79,8 +74,8 @@ function mix() {
     $('#out'+label).textContent=+rate.toFixed(1)+'%';
   }
   const diff = +Math.abs(a-b).toFixed(1);
-  $('#whowins').textContent= (a>b?'A':'B') + t(' leads by '+diff+' pp',' 领先 '+diff+' 个百分点');
-  $('#matchMix').textContent = x===50?t('Restore original mix','恢复原分布'):t('Match the audiences','统一受众比例');
+  $('#whowins').textContent= (a>b?'A':'B') + (' 领先 '+diff+' 个百分点');
+  $('#matchMix').textContent = x===50?'恢复原分布':'统一受众比例';
 }
 $('#mixRange').oninput=mix;
 $('#matchMix').onclick=()=>{$('#mixRange').value=$('#mixRange').value==='50'?20:50;mix()};
@@ -102,60 +97,104 @@ function buttons(selector,onSelect) {
 }
 buttons('#lab .tabs', n=>$$('.idea').forEach((d,i)=>d.hidden=i!==n));
 
-// Historical scores, v00–v10. The cursor inspects an observation, never a running maximum.
-const scores=JSON.parse($('#numbers').textContent);
-const plot=$('#drawing');
-const range=$('#revision');
-let split=0;
-function inspectPoint() {
-  const i=+range.value;
-  $('#which').textContent=ver(i);
-  const labels = $$('.readout b').map((b,j)=>{
-    b.textContent=scores[split][j][i].toFixed(split?1:0)+'%';
-    return b.parentNode.querySelector('span').textContent+' '+b.textContent;
+// 折线代表逐轮实测值，最高分始终固定。每组图共享一个版本游标。
+for (const figure of $$('.curves')) {
+  const grid = figure.querySelector('.viz-grid');
+  const output = figure.querySelector('output');
+  const compare = figure.dataset.panel === 'compare';
+  const panels = Array.from(grid.querySelectorAll('.panel'), cell => {
+    const svg = cell.querySelector('svg');
+    const label = [cell.querySelector('strong'),cell.querySelector('.subhead span')].filter(Boolean).map(e=>e.textContent).join('，');
+    const info = document.createElement('div');
+    info.className = 'revision-value';
+    cell.insertBefore(info,svg);
+    const traces = Array.from(svg.querySelectorAll('.series'), g => ({
+      points:g.querySelectorAll('.observation'),
+      dot:g.querySelector('.probe'),
+      data:g.dataset.values.split(',').map(Number)
+    }));
+    return {svg,info,traces,label,precision:Number(cell.dataset.precision)};
   });
-  range.setAttribute('aria-valuetext',ver(i)+', '+labels.join(', '));
-  const marker=$('#cursor');
-  if (marker) {
-    const x=+plot.dataset.start+i*+plot.dataset.delta;
-    marker.innerHTML=`<path d="M${x} 8V${plot.dataset.bottom}" stroke="#837765" stroke-dasharray="3 3"/>`+
-      scores[split].map((row,j)=>`<circle class="line${j}" cx="${x}" cy="${yCoord(row[i])}" r="5.2" fill="currentColor" stroke="#fdfbf6" stroke-width="1.7"/>`).join('');
+  let locked = false, current = -1;
+  grid.tabIndex = 0;
+  grid.setAttribute('role','slider');
+  grid.setAttribute('aria-label',compare?'选择版本，对照两个模型':'选择版本，对照两种选样方式');
+  grid.setAttribute('aria-valuemin','0');
+  grid.setAttribute('aria-valuemax','10');
+  function inspect(i) {
+    current = i;
+    grid.classList.toggle('inspecting',i>=0);
+    const values = [];
+    for (const p of panels) {
+      p.info.textContent = '';
+      if(i<0)continue;
+      const label = document.createElement('span');
+      label.textContent=ver(i);
+      p.info.append(label);
+      const scores=[];
+      p.svg.querySelector('.hairline').setAttribute('transform','translate('+(36+i*32.2)+',0)');
+      for(const [j,trace] of p.traces.entries()){
+        const dot = trace.points[i];
+        for(const attr of ['cx','cy'])trace.dot.setAttribute(attr,dot.getAttribute(attr));
+        const value = document.createElement('b');
+        value.className = trace.dot.parentElement.classList.contains('amber')?'amber':'blue';
+        value.textContent = (compare?(j?'Sol ':'Opus '):'')+trace.data[i].toFixed(p.precision)+'%';
+        p.info.append(value);
+        scores.push(value.textContent);
+      }
+      values.push(p.label+' '+scores.join('，'));
+    }
+    grid.setAttribute('aria-valuenow',String(Math.max(0,i)));
+    grid.setAttribute('aria-valuetext',i<0?'用方向键查看各版成绩':ver(i)+'，'+values.join('，'));
+    output.textContent = locked ? ver(i)+' 已锁定，再次点选可取消' : i>=0 ? ver(i)+' · 点击锁定当前版本' : '';
   }
+  function reset(){locked=false;inspect(-1)}
+  function play(){
+    reset();
+    if(reduced.matches)return;
+    for (const line of grid.querySelectorAll('.measured')) {
+      line.getAnimations().forEach(a=>a.cancel());
+      line.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:1000,easing:'ease-out'});
+    }
+  }
+  for(const {svg} of panels){
+    const index = e => {
+      const x = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
+      return Math.min(10,Math.max(0,Math.round((x-36)/32.2)));
+    };
+    svg.addEventListener('pointermove', e=>{
+      if(!locked && e.pointerType!=='touch' && index(e)!==current) inspect(index(e));
+    });
+    svg.addEventListener('click', e=>{
+      const n=index(e);
+      if(locked && n===current)reset();
+      else {locked=true;inspect(n)}
+    });
+  }
+  grid.addEventListener('pointerenter',e=>{if(!locked && e.pointerType==='mouse')play()});
+  grid.addEventListener('pointerleave',()=>{if(!locked)reset()});
+  grid.addEventListener('keydown',e=>{
+    if (e.key==='Escape')return reset();
+    const choices={Home:0,End:10,ArrowLeft:current-1,ArrowRight:current+1,ArrowDown:current-1,ArrowUp:current+1};
+    if(!Object.hasOwn(choices,e.key))return;
+    e.preventDefault();locked=true;
+    inspect(Math.max(0,Math.min(10,choices[e.key])));
+  });
+  document.addEventListener('pointerdown',e=>{if(locked && !figure.contains(e.target))reset()});
+  figure.querySelector('.retrace').onclick=play;
+  new IntersectionObserver(([e])=>{if(e.isIntersecting && !locked && current<0)play()},{threshold:.14}).observe(grid);
+  reset();
 }
-const yCoord = v => 14+(80-v)/40*(+plot.dataset.bottom-14);
-function draw() {
-  const width=plot.clientWidth;
-  if(width<80)return;
-  const h=Math.round(Math.min(308,Math.max(219,width*.45)));
-  const left=39,dx=(width-left-15)/10,bottom=h-29;
-  Object.assign(plot.dataset,{start:left,delta:dx,bottom});
-  const x=i=>left+i*dx;
-  const grid=[40,50,60,70,80].map(v=>`<text x="0" y="${yCoord(v)+4}">${v}%</text><path d="M${left} ${yCoord(v)}H${width-8}" stroke="#ded8cb"/>`).join('');
-  const ticks=scores[0][0].map((_,i)=>i%2 && width<520 ? '' : `<text x="${x(i)}" y="${h-5}" text-anchor="middle">${ver(i)}</text>`).join('');
-  const series=scores[split].map((row,j)=>`<g class="line${j}"><polyline class="dataLine" points="${row.map((v,i)=>x(i)+','+yCoord(v)).join(' ')}"/>${row.map((v,i)=>`<circle cx="${x(i)}" cy="${yCoord(v)}" r="3.7" stroke="var(--paper)" fill="currentColor"/>`).join('')}</g>`).join('');
-  plot.innerHTML=`<svg aria-hidden="true" viewBox="0 0 ${width} ${h}">${grid}${ticks}${series}<g id="cursor"></g></svg>`;
-  inspectPoint();
-}
-buttons('#scores .mini',i=>{split=i;draw()});
-range.oninput=inspectPoint;
-const scrub = e => {
-  const offset=e.clientX-plot.getBoundingClientRect().left;
-  range.value=Math.round((offset-plot.dataset.start)/plot.dataset.delta);
-  inspectPoint();
-};
-plot.onpointermove=e=>{if(e.pointerType==='mouse')scrub(e)};
-plot.onpointerdown=scrub;
-new ResizeObserver(draw).observe(plot);
-draw();
+
 
 // Shares of hidden matchups, ordered by joint correctness: 11, 10, 01, 00.
 const changes=[[0,10,37,8,40,15],[7,8,60,5,11,24],[9,10,69,8,8,15]];
 function ribbons(i){
   const [before,after,stable,lost,gained,missed]=changes[i];
   const left=stable+lost,right=stable+gained;
-  const labels=[t('Both correct','两次都对'),t('New misses','新增错误'),t('Recovered','纠正错误'),t('Both missed','两次都错')];
+  const labels=['两次都对','新增错误','纠正错误','两次都错'];
   const colors=['#80aca1','#d66733','#236a6d','#c9c1b1'];
-  const fmt=(n,p)=>`<span>${ver(n)} <b>${p}%</b> ${t('correct','正确')}</span>`;
+  const fmt=(n,p)=>`<span>${ver(n)} <b>${p}%</b> ${'正确'}</span>`;
   $('#changes .endpoints').innerHTML=fmt(before,left)+fmt(after,right);
   const band=(a,b,size,k)=>{
     const from=a*2+(a>=left?12:0),to=b*2+(b>=right?12:0),h=size*2;

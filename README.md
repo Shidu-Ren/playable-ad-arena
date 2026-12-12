@@ -1,19 +1,17 @@
-# A playbook for the first move
+# 把第一步留给玩家
 
-[Read the essay](https://shidu-ren.github.io/playable-ad-arena/) · [中文版](https://shidu-ren.github.io/playable-ad-arena/zh.html) · [Watch the 41-second demo](https://shidu-ren.github.io/playable-ad-arena/assets/playbook-demo.mp4)
+[阅读图文](https://shidu-ren.github.io/playable-ad-arena/) · [查看图 1](https://shidu-ren.github.io/playable-ad-arena/#opus-hidden-progress) · [观看 41 秒演示](https://shidu-ren.github.io/playable-ad-arena/assets/playbook-demo.mp4)
 
-A visual essay about the OpenRSI × FunPlus playable ad project. Try one matchup, adjust the audience mix, then inspect how the same model’s predictions changed across ten revisions to its written instructions.
+OpenRSI 与 FunPlus 用真实投放记录，检验模型能否从两条试玩广告的开场预测哪条互动率更高。研究 Agent 复盘错题，逐轮改写创意判断指南。十轮修订后，Opus 5.5 在隐藏测试上的准确率从 45% 提升至 77%。
 
-## Reading the figures
+## 图表
 
-The opening matchup and the revision history come from the project. The audience mix example uses illustrative rates. The juice stand drawings propose creative tests. They have no measured outcomes.
+图 1 对照全量组和筛选组的成绩。移动鼠标或轻点任一条曲线，可同时查看四幅图中同一版的实测值。图 6 比较 Opus 5.5 与 GPT-6.2 Sol。两图都可以用方向键切换版本，按 Esc 退出。
 
-In the accuracy chart, switch between the hidden test and Dev. Each revision was evaluated separately. The flow diagram compares predictions on the same hidden matchups and only displays aggregate results.
+开场广告和修订记录来自实际实验。受众比例演示使用假设数据，果汁摊插图展示待验证的创意假设。[查看实验设置](https://shidu-ren.github.io/playable-ad-arena/#protocol)
 
-## Site
+## 网站
 
-GitHub Pages serves the root of `main`. The English and Chinese pages are static HTML. Both use `style.css` and `essay.js`. No build or credentials are required. For local preview, run `python3 -m http.server 8000` from this directory.
+GitHub Pages 直接发布 `main` 根目录。`index.html` 是中文正文，`zh.html` 保留旧链接跳转。样式和交互分别见 `style.css`、`essay.js`。本地预览可在仓库根目录运行 `python3 -m http.server 8000`。
 
-[Original project](https://shidu-ren.github.io/openrsi-funplus-blog/) · [Media and sound credits](https://shidu-ren.github.io/playable-ad-arena/#notes)
-
-The footage and marks belong to their respective owners. Font licenses are included in `assets/fonts`. The demo retains the original music and effects, with new end cards and a clean opening frame.
+[画面与声音来源](https://shidu-ren.github.io/playable-ad-arena/#notes)见文末。广告素材与标志归各自权利人所有。字体许可见 `assets/fonts`。
