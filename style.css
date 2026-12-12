@@ -76,7 +76,7 @@ details{border-top:1px solid var(--hair);font-size:17px;line-height:1.45;margin-
 .changes button{font-size:15px;font-family:var(--mono)}.endpoints{margin:26px 0 12px;font-size:16px;font-weight:570}.endpoints span{display:flex;align-items:center;gap:9px}.endpoints b,.counts b{font-weight:520;font-size:28px;line-height:1}
 .counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:21px}.counts span{border-top:3px solid var(--tone);padding-top:12px;font-size:16px}.counts b{display:block;margin-bottom:2px}
 #notes{font-size:17px}#notes h2{font-size:32px}pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere;background:#f4efe5;padding:18px;margin-bottom:20px}footer.shell{margin-top:70px;border-top:1px solid var(--hair);padding:25px 0 40px;font-size:16px;color:var(--sub)}
-:lang(zh-CN) body{font-size:18px;line-height:1.9}html[lang=zh-CN] h1{font-size:clamp(52px,5vw,70px);line-height:1.13}html[lang=zh-CN] h1 em{font-style:normal}html[lang=zh-CN] .deck{font-size:19px;line-height:1.75}html[lang=zh-CN] .idea p{line-height:1.7;font-size:17px}html[lang=zh-CN] blockquote{font-style:normal;line-height:1.55;font-size:25px}html[lang=zh-CN] .contents a{font-size:14px}
+
 @media(max-width:1189px){.layout{grid-template-columns:200px minmax(0,674px);gap:18px}.lead{gap:4%;grid-template-columns:1fr 45%}.shell{width:calc(100% - 80px)}.contents a{font-size:14px}h1{font-size:5.42vw}}
 @media(max-width:965px){
 .shell{width:calc(100% - 60px)}.layout{display:block;max-width:700px;padding-top:0}.mast{padding:20px 0}.marks img{width:123px}.marks a:last-child img{width:106px}.marks{gap:15px}
@@ -97,13 +97,13 @@ blockquote{font-size:25px;padding-left:19px}.plate figcaption,figcaption{font-si
 .loop ol{gap:17px;grid-template-columns:1fr}.loop li{display:grid;grid-template-columns:28px 1fr;row-gap:3px}.stepid{grid-row:1 / 3;padding-top:4px}.loop li strong{margin:0}.loop li:not(:last-child):after{display:none}.return svg{height:28px}.return>div:first-child,.sealed{font-size:13px}
 .lab .pair>div>div{text-wrap:balance}.mix-ui .strip:first-child{flex-wrap:wrap}#matchMix{font-size:14px}.flow .figtitle{align-items:baseline;display:block}.flow .tag{display:block;text-align:left;margin-top:4px}.endpoints{font-size:14px}
 .counts span{font-size:13px}.tabs:not(.mini) button{font-size:14.5px}
-html[lang=zh-CN] .deck{font-size:17px}html[lang=zh-CN] h1{font-size:49px}html[lang=zh-CN] body{font-size:17px}
+
 }
 @media(max-width:380px){.repo{display:none}.tabs.changes button{font-size:11.5px!important}h1{font-size:42px}.dateline{font-size:10px}.plate .figtitle{flex-wrap:wrap}.equation{font-size:15px}.endpoints{font-size:13px}.endpoints b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{aside,.pause,.right,input,.textbutton{display:none}body{font-size:13pt}.layout,.lead{display:block}.shell{width:95%}.plate,.case,.movie{break-inside:avoid;margin-inline:auto}.match{max-width:65%;margin-top:24px}}
 
-/* Optical adjustments for the two writing systems. */
+/* Optical adjustments. */
 .marks i{display:block;position:relative}
 h1{letter-spacing:-.036em}.dateline,.stepid,.eyebrow,.tag,figcaption b{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace}
 #mixRange{accent-color:#c64c19}
@@ -126,7 +126,7 @@ h1{letter-spacing:-.036em}.dateline,.stepid,.eyebrow,.tag,figcaption b{font-fami
 @media(prefers-reduced-motion:reduce){.timings i::after{display:none}.early{opacity:.55}#idea3 .pair>div:first-child .appears{opacity:.18}}
 
 
-/* 对照图统一使用 40% 到 80% 的纵轴。 */
+/* All comparison charts use a 40–80% scale. */
 .curves{border:0;padding:0;--frame:#ded6c9;--surface:#fffcf8;--blue:#326778;--red:#ba490f}
 .amber{color:var(--red)}.blue{color:var(--blue)}
 .curves .keyline,.viz-grid,.hoverrow{background:var(--surface);border-inline:1px solid var(--frame);padding-inline:18px}
@@ -149,11 +149,14 @@ h1{letter-spacing:-.036em}.dateline,.stepid,.eyebrow,.tag,figcaption b{font-fami
 .hairline,.probe,.revision-value{visibility:hidden;pointer-events:none}
 .inspecting :is(.hairline,.probe,.revision-value){visibility:visible}
 .revision-value{position:absolute;top:26px;left:50%;transform:translateX(-50%);background:var(--surface);font:500 14px/1.4 Source,sans-serif;display:flex;gap:6px;white-space:nowrap;border:1px solid var(--frame);border-radius:4px;padding:2px 7px}
-#scores .revision-value{top:9px;font-size:13px}
-@media (max-width:740px){#scores .revision-value{top:11px;padding:1px 4px;gap:4px;font-size:12px}#scores .inspecting .subtle{visibility:hidden}#scores .inspecting .revision-value{left:auto;right:0;transform:none}}
+#scores .revision-value{top:9px;font-size:13px;left:auto;right:0;transform:none}
+#scores .inspecting .subtle{visibility:hidden}
+#scores .keypair{gap:6px 13px}
+@media(max-width:760px){#scores .viz-grid{grid-template-columns:1fr}}
+@media (max-width:760px){#scores .revision-value{top:11px;padding:1px 4px;gap:4px;font-size:12px}#scores .keypair{gap:5px 9px}}
 .hoverrow{align-items:center;padding-block:12px 13px;border-bottom:1px solid var(--frame);border-radius:0 0 7px 7px;font-size:13px}
 .hoverrow:has(output:not(:empty)) .guide{display:none}
 .hoverrow output:empty{display:none}.retrace{color:var(--accent);white-space:nowrap;font-weight:580;font-size:14px}
-@media(max-width:630px){.viz-grid{grid-template-columns:1fr;gap:14px}.curves :is(.keyline,.viz-grid,.hoverrow){padding-inline:12px}.keyline h4{font-size:19px}.cellhead .record{font-size:21px}.hoverrow{font-size:12px}.keypair{font-size:13px;gap:10px}.keypair b{font-size:14px}.revision-value{font-size:13px}.panel text{font-size:14px}}
-@media(max-width:380px){.keyline{display:grid;gap:3px}.revision-value{padding:1px 4px}.panel text{font-size:15px}}
+@media(max-width:630px){.viz-grid{grid-template-columns:1fr;gap:14px}.curves :is(.keyline,.viz-grid,.hoverrow){padding-inline:12px}.keyline h4{font-size:19px;text-wrap:pretty}.cellhead .record{font-size:21px}.hoverrow{font-size:12px}.keypair{font-size:13px;gap:10px}.keypair b{font-size:14px}.revision-value{font-size:13px}.panel text{font-size:14px}}
+@media(max-width:380px){#scores .cellhead strong{font-size:16px}#scores .revision-value{top:8px;font-size:11.5px}.keyline{display:grid;gap:3px}.revision-value{padding:1px 4px}.panel text{font-size:15px}}
 @media print{.hoverrow{display:none}.panel{break-inside:avoid}}

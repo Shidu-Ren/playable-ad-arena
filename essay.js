@@ -28,7 +28,7 @@ function shortLoop(video,button) {
   let requested = !reduced.matches, onScreen = false;
   const update = () => {
     button.classList.toggle('play',video.paused);
-    button.setAttribute('aria-label',video.paused ? '播放片段' : '暂停片段');
+    button.setAttribute('aria-label',video.paused ? 'Play clips' : 'Pause clips');
   };
   const sync = () => {
     if (requested && onScreen && !document.hidden) video.play().catch(update);
@@ -57,8 +57,8 @@ function pick(choice) {
     btn.querySelector('i').textContent = !answered?'↗':(a==='A'?'✓':'');
   }
   $('#answer').textContent = !answered ? intro : (choice==='A'
-    ? '你选中了。A 的互动率高出 23.9 个百分点。'
-    : '你和 v07 都选了 B。A 的互动率高出 23.9 个百分点。');
+    ? 'You picked the winner. A led by 23.9 pp.'
+    : 'You picked B, as v07 did. A led by 23.9 pp.');
 }
 pick();
 for (const b of $$('.choices button')) b.onclick = () => pick(b.dataset.choice);
@@ -74,8 +74,8 @@ function mix() {
     $('#out'+label).textContent=+rate.toFixed(1)+'%';
   }
   const diff = +Math.abs(a-b).toFixed(1);
-  $('#whowins').textContent= (a>b?'A':'B') + (' 领先 '+diff+' 个百分点');
-  $('#matchMix').textContent = x===50?'恢复原分布':'统一受众比例';
+  $('#whowins').textContent= (a>b?'A':'B') + (' leads by '+diff+' pp');
+  $('#matchMix').textContent = x===50?'Restore original mix':'Match the audiences';
 }
 $('#mixRange').oninput=mix;
 $('#matchMix').onclick=()=>{$('#mixRange').value=$('#mixRange').value==='50'?20:50;mix()};
@@ -97,14 +97,14 @@ function buttons(selector,onSelect) {
 }
 buttons('#lab .tabs', n=>$$('.idea').forEach((d,i)=>d.hidden=i!==n));
 
-// 折线代表逐轮实测值，最高分始终固定。每组图共享一个版本游标。
+// Show measured scores with a shared cursor. The peak labels stay fixed.
 for (const figure of $$('.curves')) {
   const grid = figure.querySelector('.viz-grid');
   const output = figure.querySelector('output');
   const compare = figure.dataset.panel === 'compare';
   const panels = Array.from(grid.querySelectorAll('.panel'), cell => {
     const svg = cell.querySelector('svg');
-    const label = [cell.querySelector('strong'),cell.querySelector('.subhead span')].filter(Boolean).map(e=>e.textContent).join('，');
+    const label = [cell.querySelector('strong'),cell.querySelector('.subhead span')].filter(Boolean).map(e=>e.textContent).join(', ');
     const info = document.createElement('div');
     info.className = 'revision-value';
     cell.insertBefore(info,svg);
@@ -118,7 +118,7 @@ for (const figure of $$('.curves')) {
   let locked = false, current = -1;
   grid.tabIndex = 0;
   grid.setAttribute('role','slider');
-  grid.setAttribute('aria-label',compare?'选择版本，对照两个模型':'选择版本，对照两种选样方式');
+  grid.setAttribute('aria-label',compare?'Compare models by revision':'Compare development sets by revision');
   grid.setAttribute('aria-valuemin','0');
   grid.setAttribute('aria-valuemax','10');
   function inspect(i) {
@@ -142,11 +142,11 @@ for (const figure of $$('.curves')) {
         p.info.append(value);
         scores.push(value.textContent);
       }
-      values.push(p.label+' '+scores.join('，'));
+      values.push(p.label+' '+scores.join(', '));
     }
     grid.setAttribute('aria-valuenow',String(Math.max(0,i)));
-    grid.setAttribute('aria-valuetext',i<0?'用方向键查看各版成绩':ver(i)+'，'+values.join('，'));
-    output.textContent = locked ? ver(i)+' 已锁定，再次点选可取消' : i>=0 ? ver(i)+' · 点击锁定当前版本' : '';
+    grid.setAttribute('aria-valuetext',i<0?'Use the arrow keys to inspect a revision':ver(i)+', '+values.join(', '));
+    output.textContent = locked ? ver(i)+' locked. Tap the same point to release.' : i>=0 ? ver(i)+' · Click to lock this revision' : '';
   }
   function reset(){locked=false;inspect(-1)}
   function play(){
@@ -192,9 +192,9 @@ const changes=[[0,10,37,8,40,15],[7,8,60,5,11,24],[9,10,69,8,8,15]];
 function ribbons(i){
   const [before,after,stable,lost,gained,missed]=changes[i];
   const left=stable+lost,right=stable+gained;
-  const labels=['两次都对','新增错误','纠正错误','两次都错'];
+  const labels=['Both correct','New misses','Recovered','Both missed'];
   const colors=['#80aca1','#d66733','#236a6d','#c9c1b1'];
-  const fmt=(n,p)=>`<span>${ver(n)} <b>${p}%</b> ${'正确'}</span>`;
+  const fmt=(n,p)=>`<span>${ver(n)} <b>${p}%</b> correct</span>`;
   $('#changes .endpoints').innerHTML=fmt(before,left)+fmt(after,right);
   const band=(a,b,size,k)=>{
     const from=a*2+(a>=left?12:0),to=b*2+(b>=right?12:0),h=size*2;
