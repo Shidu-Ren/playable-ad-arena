@@ -63,10 +63,10 @@
 <p>We use <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a> to organize this process. At each iteration, the research agent reviews its current Playbook and the latest Dev results, selects six examples to inspect in detail, and revises its hypotheses. An independent evaluator then applies the updated Playbook to every pair. Only Dev feedback is returned to the research agent.</p>
 <figure id="research-round" class="plate architecture">
   <span id="match-history"></span><span id="cycle"></span>
-  <a href="assets/playbook-feedback.svg?v=flow2" aria-label="Open the full-size Playbook feedback diagram">
+  <a href="assets/playbook-feedback.svg?v=flow3" aria-label="Open the full-size Playbook feedback diagram">
     <picture>
-      <source media="(max-width: 760px)" srcset="assets/playbook-feedback-mobile.svg?v=flow2" width="446" height="539">
-      <img src="assets/playbook-feedback.svg?v=flow2" width="930" height="418" alt="The evaluator uses the Playbook to predict a winner from two ad openings. Scoring compares the prediction with campaign records. Only Dev results return to the research agent, which revises the Playbook. Hidden scores go to the report.">
+      <source media="(max-width: 760px)" srcset="assets/playbook-feedback-mobile.svg?v=flow3" width="446" height="539">
+      <img src="assets/playbook-feedback.svg?v=flow3" width="930" height="418" alt="The evaluator uses the Playbook to predict a winner from two ad openings. Scoring compares the prediction with campaign records. Only Dev results return to the research agent, which revises the Playbook. Hidden scores go to the report.">
     </picture>
   </a>
   <figcaption><b>Figure 2</b><span>Overview of the self-improvement loop for playable ad prediction. Campaign outcomes provide a verification signal, while the research agent iteratively refines a natural-language Playbook using development feedback. Model weights remain fixed throughout.</span></figcaption>
@@ -74,7 +74,7 @@
 <p>The Playbook serves as the agent’s evolving memory. Each revision preserves useful observations, refines existing rules, or discards hypotheses that failed to generalize. The entire Clean Dev experiment took about four hours using standard Opus 5.5 API calls, without any additional model training.</p>
 </section>
 <section id="example"><h2>The Art of Action Space</h2>
-<p>We initially thought a larger action space would encourage the agent to explore ideas we hadn’t considered. We let it choose which frames to inspect and write its own code to analyze them. Surprisingly, it spent several iterations studying brightness and shadows. These heuristics worked well on some development examples but generalized poorly. We then fixed video sampling at two frames per second. With the visual input held constant, the agent began exploring more interesting aspects of creative design, such as whether an ad leaves the player a satisfying first move.</p>
+<p>We initially thought a larger action space would encourage the agent to explore ideas we hadn’t considered. We let it choose which frames to inspect and write its own code to analyze them. Surprisingly, it spent several iterations studying brightness and shadows. These heuristics worked well on some development examples but generalized poorly. We then sampled each ad twice a second and used the same frames in every round. The agent began to focus on the creative choices in each ad, such as whether it left the player a satisfying first move.</p>
 <p>We also experimented with how much history the agent needed. Rereading old notes often resurfaced discarded hypotheses, while reviewing more examples brought little additional benefit. We settled on the current Playbook and six self-selected examples from each round’s Dev results. This gave the agent a compact way to accumulate knowledge across iterations. A useful observation could survive several revisions, become more precise, and eventually apply to other creative scenarios. The Playbook itself became the agent’s memory.</p>
 </section>
 <section id="playbook"><span id="features"></span>
