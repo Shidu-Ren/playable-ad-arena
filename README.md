@@ -1,4 +1,4 @@
-# A playbook for the first move
+# A Self-Updating Ad Creative Playbook
 
 [Read the essay](https://shidu-ren.github.io/playable-ad-arena/) · [Figure 1](https://shidu-ren.github.io/playable-ad-arena/#opus-hidden-progress) · [Watch the 41-second demo](https://shidu-ren.github.io/playable-ad-arena/assets/playbook-demo.mp4)
 
