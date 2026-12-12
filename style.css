@@ -12,7 +12,9 @@ button:hover{color:var(--accent)}video{width:100%;height:auto;display:block}
 #progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--orange);transform-origin:left;transform:scaleX(0);z-index:10}
 .mast,.marks,.right,.dateline,.match-label,.reveal,.figtitle,.strip,.finding,.endpoints,footer{display:flex;align-items:center;justify-content:space-between}
 .mast{padding:27px 0 23px;border-bottom:1px solid var(--hair)}
-.marks{gap:20px}.marks img{display:block;width:142px;height:auto}.marks a:last-child img{width:123px}
+.marks{gap:20px}.marks img{display:block;height:auto}
+.marks .openrsi{display:inline-flex;align-items:center;gap:.18em;color:#181715;font:700 26px/1 "Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:-.025em}
+.marks .openrsi img{width:1.37em}.marks a:last-child img{width:123px}
 .marks i:before,.marks i:after{content:"";display:block;height:1px;width:13px;transform:rotate(45deg);background:#777268}.marks i:after{transform:translateY(-1px) rotate(-45deg)}
 .right{font-size:15px;font-weight:560;gap:29px}.mast a{text-decoration:none}.repo span{color:var(--accent)}
 .lead{display:grid;grid-template-columns:1fr 44%;gap:6%;align-items:center;padding:58px 0 60px;border-bottom:1px solid var(--hair)}
@@ -79,7 +81,7 @@ details{border-top:1px solid var(--hair);font-size:17px;line-height:1.45;margin-
 
 @media(max-width:1189px){.layout{grid-template-columns:200px minmax(0,674px);gap:18px}.lead{gap:4%;grid-template-columns:1fr 45%}.shell{width:calc(100% - 80px)}.contents a{font-size:14px}h1{font-size:5.42vw}}
 @media(max-width:965px){
-.shell{width:calc(100% - 60px)}.layout{display:block;max-width:700px;padding-top:0}.mast{padding:20px 0}.marks img{width:123px}.marks a:last-child img{width:106px}.marks{gap:15px}
+.shell{width:calc(100% - 60px)}.layout{display:block;max-width:700px;padding-top:0}.mast{padding:20px 0}.marks .openrsi{font-size:22px}.marks a:last-child img{width:106px}.marks{gap:15px}
 .lead{padding:42px 0}.match-label{font-size:16px}.reveal{font-size:14px}.authors{font-size:15px;margin-top:21px}.deck{font-size:18px}
 aside{position:sticky;top:0;z-index:5;background:var(--paper);padding:0;margin:0 auto 42px;border-bottom:1px solid var(--hair)}
 .contents{overflow-x:auto;position:static;flex-direction:row;gap:22px;padding:16px 0;scrollbar-width:none;white-space:nowrap}.contents .eyebrow{display:none}.contents a span{padding-right:5px}
@@ -92,7 +94,7 @@ body{font-size:18.5px;line-height:1.56}.equation{font-size:17px;gap:8px}.frac sp
 blockquote{font-size:25px;padding-left:19px}.plate figcaption,figcaption{font-size:14.5px;gap:9px}section+section{padding-top:33px;margin-top:44px}
 }
 @media(max-width:540px){
-.shell{width:calc(100% - 36px)}.mast{padding:18px 0}.right{gap:12px;font-size:13px}.marks{gap:8px}.marks img{width:98px}.marks a:last-child img{width:79px}.marks i:before,.marks i:after{width:10px}.repo span{display:none}
+.shell{width:calc(100% - 36px)}.mast{padding:18px 0}.right{gap:12px;font-size:13px}.marks{gap:8px}.marks .openrsi{font-size:18px}.marks a:last-child img{width:79px}.marks i:before,.marks i:after{width:10px}.repo span{display:none}
 .letter{font-size:14px;width:26px;height:26px}.reveal{min-height:36px;margin-top:6px}.plate{font-size:15px}
 .loop ol{gap:17px;grid-template-columns:1fr}.loop li{display:grid;grid-template-columns:28px 1fr;row-gap:3px}.stepid{grid-row:1 / 3;padding-top:4px}.loop li strong{margin:0}.loop li:not(:last-child):after{display:none}.return svg{height:28px}.return>div:first-child,.sealed{font-size:13px}
 .lab .pair>div>div{text-wrap:balance}.mix-ui .strip:first-child{flex-wrap:wrap}#matchMix{font-size:14px}.flow .figtitle{align-items:baseline;display:block}.flow .tag{display:block;text-align:left;margin-top:4px}.endpoints{font-size:14px}
