@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=method1">
-<script defer src="essay.js?v=method1"></script></head>
+<link rel="stylesheet" href="style.css?v=flow2">
+<script defer src="essay.js?v=flow2"></script></head>
 <body id="top"><a href="#overview" class="skip">Skip to the essay</a><div id="progress"></div>
 <header class="mast shell">
 <div class="marks"><a class="openrsi" href="https://index.openrsi.foundation/" aria-label="OpenRSI Foundation"><img src="assets/openrsi-mark.svg" width="36" height="36" alt=""><span>OpenRSI</span></a><i aria-hidden="true"></i><a href="https://funplus.com/"><img src="assets/funplus-logo.png" width="1195" height="299" alt="FunPlus"></a></div>
@@ -63,10 +63,10 @@
 <p>We use <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a> to organize this process. At each iteration, the research agent reviews its current Playbook and the latest Dev results, selects six examples to inspect in detail, and revises its hypotheses. An independent evaluator then applies the updated Playbook to every pair. Only Dev feedback is returned to the research agent.</p>
 <figure id="research-round" class="plate architecture">
   <span id="match-history"></span><span id="cycle"></span>
-  <a href="assets/playbook-feedback.svg" aria-label="Open the full-size Playbook feedback diagram">
+  <a href="assets/playbook-feedback.svg?v=flow2" aria-label="Open the full-size Playbook feedback diagram">
     <picture>
-      <source media="(max-width: 760px)" srcset="assets/playbook-feedback-mobile.svg" width="410" height="466">
-      <img src="assets/playbook-feedback.svg" width="918" height="355" alt="The evaluator uses the Playbook to predict a winner from two ad openings. Scoring compares the prediction with campaign records. Only Dev results return to the research agent, which revises the Playbook. Hidden scores go to the report.">
+      <source media="(max-width: 760px)" srcset="assets/playbook-feedback-mobile.svg?v=flow2" width="446" height="539">
+      <img src="assets/playbook-feedback.svg?v=flow2" width="930" height="418" alt="The evaluator uses the Playbook to predict a winner from two ad openings. Scoring compares the prediction with campaign records. Only Dev results return to the research agent, which revises the Playbook. Hidden scores go to the report.">
     </picture>
   </a>
   <figcaption><b>Figure 2</b><span>Overview of the self-improvement loop for playable ad prediction. Campaign outcomes provide a verification signal, while the research agent iteratively refines a natural-language Playbook using development feedback. Model weights remain fixed throughout.</span></figcaption>

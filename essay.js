@@ -158,3 +158,87 @@ pauseArt.onclick = () => {
   const paused = $('#lab').classList.toggle('paused');
   pauseArt.textContent = paused ? 'Resume motion' : 'Pause motion';
 };
+
+// Figure 2. Trace the arrows in the active diagram without importing its styles.
+{
+  const surface = $('#research-round a');
+  const image = surface.querySelector('img');
+  const label = surface.getAttribute('aria-label');
+  const stages = [[0,470],[0,470],[790,530],[480,840],[1600,450],[1600,620],[2410,850],[3750,510]];
+  const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
+  let tracks = [], frame, last = -Infinity, generation = 0;
+
+  async function prepare() {
+    const request = ++generation;
+    cancelAnimationFrame(frame);
+    tracks = [];
+    surface.querySelector('.motion-layer')?.remove();
+    surface.removeAttribute('role');
+    surface.setAttribute('aria-label', label);
+    surface.href = image.currentSrc;
+    if (reduced.matches || !image.currentSrc) return;
+    const response = await fetch(image.currentSrc, {cache:'force-cache'});
+    if (!response.ok) return;
+    const diagram = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+    const paths = Array.from(diagram.querySelectorAll('path.line'));
+    if (request !== generation || paths.length !== stages.length) return;
+
+    const layer = svg('svg');
+    layer.classList.add('motion-layer');
+    layer.setAttribute('aria-hidden', 'true');
+    layer.setAttribute('viewBox', diagram.documentElement.getAttribute('viewBox'));
+    tracks = paths.map((source, i) => {
+      const path = svg('path'), dot = svg('circle');
+      path.setAttribute('d', source.getAttribute('d'));
+      if (source.classList.contains('update')) dot.classList.add('revision');
+      const offset = source.parentElement.getAttribute('transform');
+      if (offset) dot.setAttribute('transform', offset);
+      dot.setAttribute('r', '4.4');
+      dot.setAttribute('opacity', '0');
+      layer.append(dot);
+      const [start, duration] = stages[i];
+      return {path, dot, start, duration, length:path.getTotalLength()};
+    });
+    surface.append(layer);
+    surface.setAttribute('role', 'button');
+    surface.setAttribute('aria-label', 'Replay the Playbook feedback loop');
+  }
+
+  function play() {
+    if (!tracks.length || reduced.matches || performance.now() - last < 500) return;
+    last = performance.now();
+    cancelAnimationFrame(frame);
+    function trace(now) {
+      let pending = false;
+      for (const {path, dot, start, duration, length} of tracks) {
+        const t = (now - last - start) / duration;
+        if (t < 1) pending = true;
+        if (t >= 0 && t <= 1) {
+          const point = path.getPointAtLength(length * t);
+          dot.setAttribute('cx', point.x);
+          dot.setAttribute('cy', point.y);
+        }
+        dot.setAttribute('opacity', Math.max(0, Math.min(1, 8*t, 8*(1-t))));
+      }
+      if (pending) frame = requestAnimationFrame(trace);
+    }
+    frame = requestAnimationFrame(trace);
+  }
+
+  // The linked static figure stays available without motion or on a network error.
+  const refresh = () => prepare().catch(() => {});
+  image.addEventListener('load', refresh);
+  if (image.complete) refresh();
+  reduced.addEventListener('change', refresh);
+  surface.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
+  surface.addEventListener('click', e => {
+    if (!tracks.length || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    play();
+  });
+  surface.addEventListener('keydown', e => {
+    if (e.key !== ' ' || !tracks.length) return;
+    e.preventDefault();
+    play();
+  });
+}

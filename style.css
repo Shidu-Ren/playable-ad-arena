@@ -175,8 +175,12 @@ blockquote{margin:32px 0;padding-left:23px;border-left:2px solid var(--accent);f
 .architecture{padding:0;border:0;break-inside:avoid}
 .architecture :is(a,picture,img){display:block}
 .architecture img{width:100%;height:auto}
-.architecture a{cursor:zoom-in}
-@media(max-width:760px){.architecture a{max-width:410px;margin-inline:auto}}
+.architecture a{position:relative;background:var(--paper);cursor:zoom-in}
+.architecture a[role=button]{cursor:pointer}
+.architecture .motion-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.architecture .motion-layer circle{fill:#19191a;stroke:var(--paper);stroke-width:1.25}
+.architecture .motion-layer .revision{fill:#ff530a}
+@media(max-width:760px){.architecture a{max-width:446px;margin-inline:auto}}
 #arena,#lab,#features{scroll-margin-top:84px}
 
 /* Compact storyboards. Keep every comparison visible together. */
