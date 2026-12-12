@@ -63,14 +63,6 @@ pick();
 for (const b of $$('.choices button')) b.onclick = () => pick(b.dataset.choice);
 $('#reset').onclick=()=>{pick(); $('#duel').currentTime=0; $('.choices button').focus({preventScroll:true})};
 
-const replay = () => {
-  const el=$('#cycle');
-  el.classList.remove('running');
-  void el.offsetWidth;
-  el.classList.add('running');
-};
-$('#replay').onclick=replay;
-new IntersectionObserver(([e])=>{if(e.isIntersecting)replay()},{threshold:.4}).observe($('#cycle'));
 // Show measured scores with a shared cursor. The peak labels stay fixed.
 for (const figure of $$('.curves')) {
   const grid = figure.querySelector('.viz-grid');
@@ -160,25 +152,6 @@ for (const figure of $$('.curves')) {
   reset();
 }
 
-// The measured winner stays fixed across revisions of this Dev pair.
-const votes = $$('.ballots button');
-function showVote(button) {
-  votes.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-  const choice = button.dataset.pick;
-  $('#predicted').textContent = button.textContent.trim() + ' picked ' + choice;
-  $('#award').textContent = choice === 'A' ? '1 / 1' : '0 / 1';
-}
-votes.forEach((button, i) => {
-  button.onclick = () => showVote(button);
-  button.onkeydown = event => {
-    const index = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:votes.length-1}[event.key];
-    if (index === undefined) return;
-    event.preventDefault();
-    const target = votes[Math.max(0, Math.min(index, votes.length-1))];
-    target.focus({preventScroll:true});
-    showVote(target);
-  };
-});
 const pauseArt = $('#pauseArt');
 pauseArt.hidden = false;
 pauseArt.onclick = () => {

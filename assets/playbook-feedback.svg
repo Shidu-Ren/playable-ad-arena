@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 918 355" width="918" height="355" role="img" aria-labelledby="title desc">
+<title id="title">How a Playbook learns from pairwise feedback</title>
+<desc id="desc">The evaluator applies the Playbook to two openings. Its pick is checked against the higher interaction rate in matched campaign data. Only Dev feedback goes back to the research agent, which reviews examples and revises the Playbook. Hidden scores are reported separately.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.3" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#393631"/></marker><marker id="return" markerWidth="7" markerHeight="7" refX="6.3" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b94413"/></marker></defs>
+<style>text{font:16px Arial,sans-serif;fill:#534f48;text-anchor:middle}.head{font-size:18px;font-weight:600;fill:#26231f}.edit{fill:#a13a0a}.note{font-size:15px}</style>
+<rect width="918" height="355" fill="#fdfbf6"/>
+<g stroke-width="1.65" fill="none" stroke="#393631" marker-end="url(#arrow)">
+<path d="M184 174.5H230"/><path d="M308 90V141"/>
+<path d="M385 174.5H483V220H520"/><path d="M248 294.5H483V249H520"/>
+<path d="M666 220H693V173.5H721"/><path d="M666 249H693V294.5H721"/>
+</g>
+<g stroke="#b94413" stroke-width="1.8" fill="none" marker-end="url(#return)" stroke-dasharray="6 4"><path d="M807 140V57.5H691"/><path d="M497 57.5H386"/></g>
+<text x="441" y="45" class="edit">Revises</text>
+<text x="434" y="161">Pick</text>
+<text x="366" y="281">Observed winner</text>
+<text x="366" y="316" class="note">Higher interaction rate</text>
+<g transform="translate(26,142)"><rect width="158" height="65" rx="8" fill="#f0eee9" stroke="#78736d" stroke-width="1.2"/><text x="79" y="28" class="head">Ad openings</text><text x="79" y="50">A and B at 2 FPS</text></g>
+<g transform="translate(231,142)"><rect width="154" height="65" rx="8" fill="#f0eee9" stroke="#78736d" stroke-width="1.2"/><text x="77" y="28" class="head">Evaluator</text><text x="77" y="50">Fixed model</text></g>
+<g transform="translate(26,262)"><rect width="222" height="65" rx="8" fill="#f0eee9" stroke="#78736d" stroke-width="1.2"/><text x="111" y="28" class="head">Campaign records</text><text x="111" y="50">Comparable traffic</text></g>
+<g transform="translate(231,25)"><rect width="154" height="65" rx="8" fill="#ffe3ce" stroke="#c4501d" stroke-width="1.2"/><text x="77" y="28" class="head edit">Playbook</text><text x="77" y="50">Decision rules</text></g>
+<g transform="translate(497,25)"><rect width="193" height="65" rx="8" fill="#f0eee9" stroke="#78736d" stroke-width="1.2"/><text x="96.5" y="28" class="head">Research agent</text><text x="96.5" y="50">Reviews six Dev pairs</text></g>
+<g transform="translate(521,201)"><rect width="145" height="67" rx="8" fill="#f0eee9" stroke="#78736d" stroke-width="1.2"/><text x="72.5" y="28" class="head">Scoring</text><text x="72.5" y="50">Match = 1</text></g>
+<g transform="translate(722,140)"><rect width="170" height="67" rx="8" fill="#ffe3ce" stroke="#c4501d" stroke-width="1.2"/><text x="85" y="28" class="head edit">Dev feedback</text><text x="85" y="50">Picks and winners</text></g>
+<g transform="translate(722,261)"><rect width="170" height="67" rx="8" fill="#f0eee9" stroke="#78736d" stroke-width="1.2"/><text x="85" y="28" class="head">Hidden test</text><text x="85" y="50">Report only</text></g>
+</svg>

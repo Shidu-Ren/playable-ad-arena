@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=mark2">
-<script defer src="essay.js?v=arena3"></script></head>
+<link rel="stylesheet" href="style.css?v=method1">
+<script defer src="essay.js?v=method1"></script></head>
 <body id="top"><a href="#overview" class="skip">Skip to the essay</a><div id="progress"></div>
 <header class="mast shell">
 <div class="marks"><a class="openrsi" href="https://index.openrsi.foundation/" aria-label="OpenRSI Foundation"><img src="assets/openrsi-mark.svg" width="36" height="36" alt=""><span>OpenRSI</span></a><i aria-hidden="true"></i><a href="https://funplus.com/"><img src="assets/funplus-logo.png" width="1195" height="299" alt="FunPlus"></a></div>
@@ -59,42 +59,18 @@
 <section id="method"><span id="loop"></span><span id="protocol"></span><h2>Method: Harnessed RSI</h2>
 <p id="arena">One challenge in applying RSI to creative work is finding a reliable verification signal. There is no obvious ground truth for what makes a good ad. Fortunately, every campaign leaves behind a record of how viewers actually responded.</p>
 <p>We formulate the task as a pairwise arena. Given two playable ad openings, the model predicts which one achieved a higher interaction rate under comparable delivery conditions. Historical campaign data supplies the ground truth, turning a subjective creative judgment into a binary prediction that can be automatically verified.</p>
-<figure class="plate arena" id="match-history">
-  <div class="figtitle"><h4>One matchup, eleven predictions</h4><span class="tag">Clean Dev · Opus 5.5</span></div>
-  <div class="ballot">
-    <div class="ad-labels">
-      <div><i aria-hidden="true"></i><b>A<span> · Saw</span></b></div>
-      <div><i aria-hidden="true"></i><b>B<span> · Roller</span></b></div>
-    </div>
-    <div class="ballots" role="group" aria-label="Select a Playbook version to inspect its pick">
-      <button type="button" data-pick="A" aria-label="v00 picked A" aria-pressed="false"><i></i><i></i><span>v00</span></button>
-      <button type="button" data-pick="A" aria-label="v01 picked A" aria-pressed="false"><i></i><i></i><span>v01</span></button>
-      <button type="button" data-pick="A" aria-label="v02 picked A" aria-pressed="false"><i></i><i></i><span>v02</span></button>
-      <button type="button" data-pick="A" aria-label="v03 picked A" aria-pressed="false"><i></i><i></i><span>v03</span></button>
-      <button type="button" data-pick="B" aria-label="v04 picked B" aria-pressed="false"><i></i><i></i><span>v04</span></button>
-      <button type="button" data-pick="B" aria-label="v05 picked B" aria-pressed="false"><i></i><i></i><span>v05</span></button>
-      <button type="button" data-pick="B" aria-label="v06 picked B" aria-pressed="false"><i></i><i></i><span>v06</span></button>
-      <button type="button" data-pick="B" aria-label="v07 picked B" aria-pressed="true"><i></i><i></i><span>v07</span></button>
-      <button type="button" data-pick="A" aria-label="v08 picked A" aria-pressed="false"><i></i><i></i><span>v08</span></button>
-      <button type="button" data-pick="A" aria-label="v09 picked A" aria-pressed="false"><i></i><i></i><span>v09</span></button>
-      <button type="button" data-pick="A" aria-label="v10 picked A" aria-pressed="false"><i></i><i></i><span>v10</span></button>
-    </div>
-  </div>
-  <div class="ruling" aria-live="polite" aria-atomic="true">
-    <div><small>Prediction</small><strong id="predicted">v07 picked B</strong></div>
-    <div><small>Campaign winner</small><strong>A <span>+23.9 pp</span></strong></div>
-    <div><small>Score</small><strong id="award">0 / 1</strong></div>
-  </div>
-  <figcaption><b>Figure 2a</b><span>The saw won in live traffic. Each dot shows the evaluator’s pick for that version of the Playbook. Select a version to see its score on this pair.</span></figcaption>
-</figure>
 <p>An interesting property of this setup is that the feedback contains very little information. It tells us which ad won, but offers no explanation for why. Discovering that explanation is left to the research agent.</p>
 <p>We use <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a> to organize this process. At each iteration, the research agent reviews its current Playbook and the latest Dev results, selects six examples to inspect in detail, and revises its hypotheses. An independent evaluator then applies the updated Playbook to every pair. Only Dev feedback is returned to the research agent.</p>
-<div id="research-round">
-<figure class="plate loop" id="cycle"><div class="figtitle"><h4>The Playbook improves. The model stays the same.</h4><button id="replay" class="textbutton" type="button">↻ Replay</button></div>
-<ol><li><span class="stepid">01</span><strong>Review six Dev pairs</strong><span>v07 picked the roller. The saw had the higher interaction rate.</span></li><li><span class="stepid">02</span><strong>Revise the Playbook</strong><span>Favor ads that leave the first move to the player.</span></li><li><span class="stepid">03</span><strong>Score every pair</strong><span>Same frames at 2 FPS. v08 picked the saw.</span></li></ol>
-<div class="return"><div><svg viewBox="0 0 600 42" preserveAspectRatio="none" aria-hidden="true"><path d="M588 1 V23 Q588 32 579 32 H21 Q12 32 12 23 V2 M6 10 L12 2 L18 10" pathLength="1"/><path class="trace" d="M588 1 V23 Q588 32 579 32 H21 Q12 32 12 23 V2 M6 10 L12 2 L18 10" pathLength="1"/></svg><span>Dev feedback<br>Predictions and actual winners guide the next revision.</span></div><div class="sealed"><span aria-hidden="true">↓ </span>Hidden Test<br>Only the team sees the scores.</div></div>
-<figcaption><b>Figure 2b</b> <span>One round of RSI. The research agent edits the Playbook, and the evaluator scores both sets using the same frames at every revision.</span></figcaption>
-</figure></div>
+<figure id="research-round" class="plate architecture">
+  <span id="match-history"></span><span id="cycle"></span>
+  <a href="assets/playbook-feedback.svg" aria-label="Open the full-size Playbook feedback diagram">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/playbook-feedback-mobile.svg" width="410" height="466">
+      <img src="assets/playbook-feedback.svg" width="918" height="355" alt="The evaluator uses the Playbook to predict a winner from two ad openings. Scoring compares the prediction with campaign records. Only Dev results return to the research agent, which revises the Playbook. Hidden scores go to the report.">
+    </picture>
+  </a>
+  <figcaption><b>Figure 2</b><span>Overview of the self-improvement loop for playable ad prediction. Campaign outcomes provide a verification signal, while the research agent iteratively refines a natural-language Playbook using development feedback. Model weights remain fixed throughout.</span></figcaption>
+</figure>
 <p>The Playbook serves as the agent’s evolving memory. Each revision preserves useful observations, refines existing rules, or discards hypotheses that failed to generalize. The entire Clean Dev experiment took about four hours using standard Opus 5.5 API calls, without any additional model training.</p>
 </section>
 <section id="example"><h2>The Art of Action Space</h2>
