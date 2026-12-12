@@ -152,12 +152,60 @@ for (const figure of $$('.curves')) {
   reset();
 }
 
-const pauseArt = $('#pauseArt');
-pauseArt.hidden = false;
-pauseArt.onclick = () => {
-  const paused = $('#lab').classList.toggle('paused');
-  pauseArt.textContent = paused ? 'Resume motion' : 'Pause motion';
-};
+// Figure 3. Only play the visible pair and keep its two clips in sync.
+{
+  const tabs=[...document.querySelectorAll('.case-tabs button')];
+  function openExample(next,focus) {
+   if(tabs[next].ariaSelected==='true')return;
+   tabs.forEach((button,i)=>{
+     const active=i===next;
+     const panel=document.getElementById(button.getAttribute('aria-controls'));
+     button.setAttribute('aria-selected',String(active));
+     button.tabIndex=active?0:-1;
+     if(!panel.hidden && !active)panel.dispatchEvent(new Event('switchCase'));
+     panel.hidden=!active;
+   });
+   if(focus)tabs[next].focus({preventScroll:true});
+  }
+  tabs.forEach((tab,i)=>{
+   tab.onclick=()=>openExample(i,false);
+   tab.addEventListener('keydown',e=>{
+    const index={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+    if(index===undefined)return;
+    e.preventDefault();openExample(index,true);
+   });
+  });
+
+  for(const el of document.querySelectorAll('.case')){
+   const [a,b]=el.querySelectorAll('video'), clips=[a,b], btn=el.querySelector('.playpair'), range=el.querySelector('input');
+   let visible=false,enabled=!reduced.matches,loop=0,drag=false,run=0;
+   const length=()=>Math.max(...clips.map(v=>v.duration||0))||5;
+   function seek(time){for(const v of clips) if(v.readyState)v.currentTime = Math.min(time,v.duration-.01);update(time)}
+   function update(t){range.value=Math.round(t/length()*1000);range.style.setProperty('--t',range.value/10+'%');range.setAttribute('aria-valuetext',t.toFixed(1)+' seconds')}
+   function display(on){btn.classList.toggle('playing',on);btn.setAttribute('aria-label',(on?'Pause':'Play')+' both clips')}
+   function stop(){run++;cancelAnimationFrame(loop);clips.forEach(v=>v.pause());display(false)}
+   function tick(){
+     const t=Math.max(a.currentTime,b.currentTime);
+     if(clips.every(v=>v.ended)){seek(0);sync();return}
+     if(!a.ended&&!b.ended&&Math.abs(a.currentTime-b.currentTime)>.13&&a.readyState>=3&&b.readyState>=3) b.currentTime=Math.min(a.currentTime,b.duration);
+     update(t);loop=requestAnimationFrame(tick);
+   }
+   function sync(){
+     stop();
+     if(el.hidden||!enabled||!visible||document.hidden||drag)return;
+     const key=run;
+     Promise.all(clips.filter(v=>!v.ended).map(v=>v.play())).then(()=>{if(key===run){display(true);tick()}}).catch(()=>{if(key===run)stop()})
+   }
+   btn.onclick=()=>{enabled=!btn.classList.contains('playing');sync()};
+   el.querySelector('.restart').onclick=()=>{seek(0);enabled=true;sync()};
+   range.oninput=()=>{drag=true;stop();seek(length()*range.value/1000)};
+   range.onchange=()=>{drag=false;sync()};
+   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.22}).observe(el.querySelector('.duo'));
+   el.addEventListener('switchCase',()=>{visible=false;stop();drag=false;seek(0)});
+   document.addEventListener('visibilitychange',sync);
+   reduced.addEventListener('change',()=>{enabled=!reduced.matches;sync()});
+  }
+}
 
 // Figure 2. Trace the arrows in the active diagram without importing its styles.
 {
