@@ -85,7 +85,6 @@ details{border-top:1px solid var(--hair);font-size:17px;line-height:1.45;margin-
 .counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:21px}.counts span{border-top:3px solid var(--tone);padding-top:12px;font-size:16px}.counts b{display:block;margin-bottom:2px}
 #notes{font-size:17px}#notes h2{font-size:32px}pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere;background:#f4efe5;padding:18px;margin-bottom:20px}footer.shell{margin-top:70px;border-top:1px solid var(--hair);padding:25px 0 40px;font-size:16px;color:var(--sub)}
 :lang(zh-CN) body{font-size:18px;line-height:1.9}html[lang=zh-CN] h1{font-size:clamp(52px,5vw,70px);line-height:1.13}html[lang=zh-CN] h1 em{font-style:normal}html[lang=zh-CN] .deck{font-size:19px;line-height:1.75}html[lang=zh-CN] .idea p{line-height:1.7;font-size:17px}html[lang=zh-CN] blockquote{font-style:normal;line-height:1.55;font-size:25px}html[lang=zh-CN] .contents a{font-size:14px}
-@media(min-width:1270px){.plate{margin-inline:-38px}.plate figcaption{padding-inline:38px}.plot details{margin-inline:38px}}
 @media(max-width:1189px){.layout{grid-template-columns:200px minmax(0,674px);gap:18px}.lead{gap:4%;grid-template-columns:1fr 45%}.shell{width:calc(100% - 80px)}.contents a{font-size:14px}h1{font-size:5.42vw}}
 @media(max-width:965px){
 .shell{width:calc(100% - 60px)}.layout{display:block;max-width:700px;padding-top:0}.mast{padding:20px 0}.marks img{width:123px}.marks a:last-child img{width:106px}.marks{gap:15px}
@@ -120,5 +119,17 @@ h1{letter-spacing:-.036em}.dateline,.stepid,.eyebrow,.tag,figcaption b{font-fami
 .sealed span{margin-right:3px}
 @media (min-width:1270px){.plate{margin-inline:-38px}.plate figcaption{padding-inline:38px}.plot details{margin-inline:38px}}
 @media(max-width:540px){.marks a:last-child img{width:86px}.readout span{font-size:12px}.counts span{font-size:13.5px}.authors{margin-top:18px}}
-@media(prefers-reduced-motion:reduce){.early{opacity:0}.idea:last-of-type .pair>div:first-child .appears{opacity:.2}}
+@media(prefers-reduced-motion:reduce){}
+
+
+/* The two cues have the same exposure time in each cut. */
+.timings{margin-top:12px;font-size:14px;font-weight:450;color:var(--sub);text-align:left}
+.timings>div{display:grid;grid-template-columns:48px 1fr;align-items:center;margin:2px 0}
+.timings i{position:relative;display:block;height:8px;background:var(--faint)}
+.timings i::before,.timings i::after{content:"";position:absolute;inset:0 50% 0 0;background:var(--orange)}
+.together i::before,.timings div+div i::before{left:50%;right:0}
+.timings div+div i::before{background:var(--sea)}
+.timings i::after{inset:-3px auto -3px 0;width:1px;background:var(--ink);animation:sweep 3s linear infinite}
+@keyframes sweep{to{left:100%}}
+@media(prefers-reduced-motion:reduce){.timings i::after{display:none}.early{opacity:.55}#idea3 .pair>div:first-child .appears{opacity:.18}}
 

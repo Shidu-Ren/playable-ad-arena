@@ -27,7 +27,7 @@ window.addEventListener('scroll',readPosition,{passive:true});
 window.addEventListener('resize',readPosition);
 window.addEventListener('load',readPosition);
 $$('.language a').forEach(a=>a.addEventListener('click',()=>{
-  a.hash = activeSection < 0 ? '' : toc[activeSection].hash;
+  a.hash = activeSection < 0 ? location.hash : toc[activeSection].hash;
 }));
 function shortLoop(video,button) {
   let requested = !reduced.matches, onScreen = false;
@@ -168,4 +168,12 @@ function ribbons(i){
 }
 buttons('.changes',ribbons);
 ribbons(2);
+
+
+// Source notes link directly to the experimental protocol.
+function openProtocol() {
+  if (location.hash === '#protocol') $('#protocol').open = true;
+}
+window.addEventListener('hashchange', openProtocol);
+openProtocol();
 
