@@ -43,7 +43,6 @@ function shortLoop(video,button) {
   update();
 }
 shortLoop($('#duel'),$('#pause'));
-shortLoop($('#switch'),$('#pauseCase'));
 const intro = $('#answer').textContent;
 function pick(choice) {
   const answered = Boolean(choice);
