@@ -161,4 +161,4 @@ h1{letter-spacing:-.036em}.dateline,.stepid,.eyebrow,.tag,figcaption b{font-fami
 @media(max-width:380px){#scores .cellhead strong{font-size:16px}#scores .revision-value{top:8px;font-size:11.5px}.keyline{display:grid;gap:3px}.revision-value{padding:1px 4px}.panel text{font-size:15px}}
 @media print{.hoverrow{display:none}.panel{break-inside:avoid}}
 
-.opening{container-type:inline-size}h1{font-size:min(12.4cqw,69px);line-height:1.06}
+.opening{container-type:inline-size}h1{font-size:min(10.3cqw,60px);line-height:1.11;white-space:nowrap}
