@@ -2,7 +2,7 @@
 
 [Read the essay](https://shidu-ren.github.io/playable-ad-arena/) · [Figure 1](https://shidu-ren.github.io/playable-ad-arena/#opus-hidden-progress) · [Watch the 41-second demo](https://shidu-ren.github.io/playable-ad-arena/assets/playbook-demo.mp4)
 
-The original OpenRSI × FunPlus article with an interactive opening matchup and linked charts. Figure 1 compares All Dev with Clean Dev. Figure 4 compares Opus 5.5 with GPT-6.2 Sol. Hover, tap or use the arrow keys to inspect each revision.
+The original OpenRSI × FunPlus article with an interactive opening matchup and linked charts. Figure 1 compares All Dev with Clean Dev. Figure 2 traces one Dev matchup and the research loop. Figure 3 shows the original walkthrough. [Figure 4](https://shidu-ren.github.io/playable-ad-arena/#playbook) illustrates four proposed creative tests. Figure 5 compares Opus 5.5 with GPT-6.2 Sol. Hover, tap or use the arrow keys to inspect each revision.
 
 ## Site
 

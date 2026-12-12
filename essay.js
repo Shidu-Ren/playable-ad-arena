@@ -160,3 +160,29 @@ for (const figure of $$('.curves')) {
   new IntersectionObserver(([e])=>{if(e.isIntersecting && !locked && current<0)play()},{threshold:.14}).observe(grid);
   reset();
 }
+
+// The measured winner stays fixed across revisions of this Dev pair.
+const votes = $$('.ballots button');
+function showVote(button) {
+  votes.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  const choice = button.dataset.pick;
+  $('#predicted').textContent = button.textContent.trim() + ' picked ' + choice;
+  $('#award').textContent = choice === 'A' ? '1 / 1' : '0 / 1';
+}
+votes.forEach((button, i) => {
+  button.onclick = () => showVote(button);
+  button.onkeydown = event => {
+    const index = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:votes.length-1}[event.key];
+    if (index === undefined) return;
+    event.preventDefault();
+    const target = votes[Math.max(0, Math.min(index, votes.length-1))];
+    target.focus({preventScroll:true});
+    showVote(target);
+  };
+});
+const pauseArt = $('#pauseArt');
+pauseArt.hidden = false;
+pauseArt.onclick = () => {
+  const paused = $('#lab').classList.toggle('paused');
+  pauseArt.textContent = paused ? 'Resume motion' : 'Pause motion';
+};
