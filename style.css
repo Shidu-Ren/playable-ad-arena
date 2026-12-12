@@ -14,7 +14,9 @@ button:hover{color:var(--accent)}video{width:100%;height:auto;display:block}
 .mast{padding:27px 0 23px;border-bottom:1px solid var(--hair)}
 .marks{gap:20px}.marks img{display:block;height:auto}
 .marks .openrsi{display:inline-flex;align-items:center;gap:.18em;color:#181715;font:700 26px/1 "Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:-.025em}
-.marks .openrsi img{width:1.37em}.marks a:last-child img{width:123px}
+.marks .openrsi img{width:1.37em;transform:translateY(-2%)}
+/* Align the two wordmarks independently of the raised plus in FunPlus. */
+.marks .openrsi span{font-size:.89em;transform:translateY(.17em)}.marks a:last-child img{width:123px}
 .marks i:before,.marks i:after{content:"";display:block;height:1px;width:13px;transform:rotate(45deg);background:#777268}.marks i:after{transform:translateY(-1px) rotate(-45deg)}
 .right{font-size:15px;font-weight:560;gap:29px}.mast a{text-decoration:none}.repo span{color:var(--accent)}
 .lead{display:grid;grid-template-columns:1fr 44%;gap:6%;align-items:center;padding:58px 0 60px;border-bottom:1px solid var(--hair)}
@@ -106,7 +108,7 @@ blockquote{font-size:25px;padding-left:19px}.plate figcaption,figcaption{font-si
 @media print{aside,.pause,.right,input,.textbutton{display:none}body{font-size:13pt}.layout,.lead{display:block}.shell{width:95%}.plate,.movie{break-inside:avoid;margin-inline:auto}.match{max-width:65%;margin-top:24px}}
 
 /* Optical adjustments. */
-.marks i{display:block;position:relative}
+.marks i{display:block;position:relative;transform:translateY(2.8px)}
 h1{letter-spacing:-.036em}.dateline,.stepid,.eyebrow,.tag,figcaption b{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace}
 #mixRange{accent-color:#c64c19}
 
