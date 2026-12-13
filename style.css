@@ -82,14 +82,11 @@ h1{font-size:clamp(52px,5.56vw,76px);line-height:1.01;letter-spacing:-.05em;marg
 #round-rule h3{font-size:clamp(20px,4.55cqw,23px);margin:9px 0 6px}
 #rule-example{font:400 17px/1.35 Source,sans-serif;text-wrap:pretty}
 @media(min-width:761px){.lead .opening{align-self:start;margin-top:clamp(0px,calc(12vw - 120px),31px)}}
-#view-rule{font-size:15px;color:var(--accent);white-space:nowrap;text-decoration:none}
-#view-rule:not([hidden]){display:inline-block;margin-top:8px}
-#view-rule:hover{text-decoration:underline;text-underline-offset:3px}
 #next-pair{font-weight:600;color:var(--paper);background:var(--ink);white-space:nowrap;min-height:42px;padding:8px 16px;border-radius:3px}
 #next-pair:hover{background:var(--accent)}
 @container(max-width:390px){
   .match-label{gap:9px}.match .eyebrow{font-size:11px}.trail{gap:6px}.trail i{width:6px;height:6px}
-  #score,.reveal,#view-rule{font-size:14px}
+  #score,.reveal{font-size:14px}
   .rule-meta{font-size:11px;flex-wrap:wrap;gap:3px 10px}
   #rule-example{font-size:16px}
   .match figcaption{margin:5px 0 12px}

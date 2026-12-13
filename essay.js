@@ -27,7 +27,6 @@ window.addEventListener('load',readPosition);
 // Three rounds share their clips, labels and outcomes with Figure 3.
 {
   const examples = $$('#lab .case').map(panel => ({
-    tab: document.getElementById(panel.getAttribute('aria-labelledby')),
     gap: panel.querySelector('.outcome span:last-child').textContent.slice(1),
     clips: Array.from(panel.querySelectorAll('.cut'), cut => ({
       label: cut.querySelector('span').textContent,
@@ -84,7 +83,7 @@ window.addEventListener('load',readPosition);
     }
   ];
   const match = $('#match'), choices = $$('#duel button'), clips = $$('#duel video');
-  const pause = $('#pause'), next = $('#next-pair'), detail = $('#view-rule');
+  const pause = $('#pause'), next = $('#next-pair');
   const note = $('#round-rule');
   const trail = pairs.map(() => $('.match .trail').appendChild(document.createElement('i')));
   const counter = n => String(n).padStart(2,'0');
@@ -145,7 +144,7 @@ window.addEventListener('load',readPosition);
   function showPair(retry = false) {
     answered = ready = false;
     playback();
-    next.hidden = detail.hidden = note.hidden = true;
+    next.hidden = note.hidden = true;
     match.classList.remove('answered','ready');
     $('#round').textContent = counter(round + 1) + ' / ' + counter(pairs.length);
     $('#answer').textContent = 'Loading clips…';
@@ -189,11 +188,9 @@ window.addEventListener('load',readPosition);
     $('#rule-title').textContent = rule.title;
     $('#rule-example').textContent = pair.example;
     note.hidden = false;
-    detail.hidden = !pair.tab;
     if (document.activeElement.matches('#duel button:focus-visible')) next.focus({preventScroll:true});
   }
   choices.forEach((button,i) => { button.onclick = () => pick(i); });
-  detail.onclick = () => pairs[round].tab?.click();
   next.onclick = () => {
     if (answered) {
       round = (round + 1) % pairs.length;
