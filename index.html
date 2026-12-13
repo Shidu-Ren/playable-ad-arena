@@ -12,13 +12,14 @@
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=yard1">
+<link rel="stylesheet" href="field.css?v=valley1">
 <script defer src="essay.js?v=yard1"></script></head>
 <body id="top"><a href="#overview" class="skip">Skip to the essay</a><div id="progress"></div>
 <header class="mast shell">
 <div class="marks"><a class="openrsi" href="https://index.openrsi.foundation/" aria-label="OpenRSI Foundation"><img src="assets/openrsi-mark.svg" width="36" height="36" alt=""><span>OpenRSI</span></a><i aria-hidden="true"></i><a href="https://funplus.com/"><img src="assets/funplus-logo.png" width="1195" height="299" alt="FunPlus"></a></div>
 <div class="right"><a href="https://github.com/Shidu-Ren/playable-ad-arena" class="repo">GitHub <span>↗</span></a></div></header>
 <main>
-<div class="lead shell">
+<div class="valley"><div class="lead shell">
 <div class="opening"><div class="dateline"><span>Research note</span> <time datetime="2026-12">December 2026</time></div>
 <h1>A Self-Updating <br>Ad Creative <em>Playbook</em></h1>
 <p class="deck">OpenRSI and FunPlus lifted playable ad prediction from <strong>45% to 77%</strong> in ten Playbook revisions, helping creative teams identify stronger ads before launch.</p>
@@ -69,6 +70,7 @@
   <noscript>A won. Its interaction rate was 23.9 percentage points higher.</noscript>
 </figure>
 </div>
+<div class="landscape" aria-hidden="true"></div></div>
 <div class="layout shell">
 <aside><nav class="contents" aria-label="Contents"><div class="eyebrow">Contents</div><a href="#overview"><span>01</span>TL;DR</a><a href="#intro"><span>02</span>Introduction</a><a href="#method"><span>03</span>Method: Harnessed RSI</a><a href="#example"><span>04</span>Designing the Harness</a><a href="#playbook"><span>05</span>Inside the Playbook</a><a href="#results"><span>06</span>Learning from Clean Data</a><a href="#models"><span>07</span>Across Models</a><a href="#next"><span>08</span>What’s Next</a><a href="#acknowledgements"><span>09</span>Acknowledgements</a><a href="#citation"><span>10</span>Citation</a></nav></aside>
 <article>
@@ -122,10 +124,10 @@
 <p>We use <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/tree/main/RSI-Harness">RSI-Harness</a> to organize this loop. In each round, the research agent inspects its current Playbook alongside the latest development (Dev) results and revises the Playbook. An independent evaluator then applies the updated Playbook to every pair in the Dev set and the held-out Hidden Test. Only Dev feedback returns to the research agent; Hidden Test scores are logged strictly for reporting. The entire ten-round Clean Dev experiment took about four hours using standard Opus 5.5 API calls, with no model training.</p>
 <figure id="research-round" class="plate architecture">
   <span id="match-history"></span><span id="cycle"></span>
-  <a href="assets/playbook-feedback.svg?v=flow4" aria-label="Open the full-size Playbook feedback diagram">
+  <a href="assets/field-feedback.svg" aria-label="Open the full-size Playbook feedback diagram">
     <picture>
-      <source media="(max-width: 760px)" srcset="assets/playbook-feedback-mobile.svg?v=flow4" width="446" height="539">
-      <img src="assets/playbook-feedback.svg?v=flow4" width="930" height="418" alt="The evaluator uses the Playbook to predict a winner from two ad openings. Scoring compares the prediction with campaign records. Only Dev results return to the research agent, which revises the Playbook. Hidden scores go to the report.">
+      <source media="(max-width: 760px)" srcset="assets/field-feedback-mobile.svg" width="446" height="539">
+      <img src="assets/field-feedback.svg" width="930" height="418" alt="The evaluator uses the Playbook to predict a winner from two ad openings. Scoring compares the prediction with campaign records. Only Dev results return to the research agent, which revises the Playbook. Hidden scores go to the report.">
     </picture>
   </a>
   <figcaption><b>Figure 3</b><span>Overview of the self-improvement loop for playable ad prediction. Campaign outcomes provide a verification signal, while the research agent iteratively refines a natural-language Playbook using development feedback. Model weights remain fixed throughout.</span></figcaption>
@@ -226,4 +228,4 @@
 }</code></pre>
       <p class="editor-note">[Update upon publication to official index.openrsi.foundation blog URL]</p>
 </section></article></div>
-</main><footer class="shell"><span>OpenRSI × FunPlus</span><a href="#top">Back to top ↑</a></footer></body></html>
+</main><div class="evening"><div class="night" aria-hidden="true"></div><footer class="shell"><span>OpenRSI × FunPlus</span><a href="#top">Back to top ↑</a></footer></div></body></html>
