@@ -204,20 +204,20 @@ text{font:450 16px Instrument,Arial,sans-serif;fill:#535459;text-anchor:middle}
 <marker id="orange" markerWidth="5" markerHeight="5" refX="4.9" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#f65410"/></marker>
 <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M-1 1L1 -1 M0 6L6 0 M5 7L7 5" stroke="#bcc4ce" stroke-width="1"/></pattern>
 </defs>
-<rect x=".75" y=".75" width="444.5" height="537.5" rx="9" fill="#fdfbf6" stroke="#ded6c9" stroke-width="1.5"/>
+<rect x=".75" y=".75" width="444.5" height="537.5" fill="#faf9f5" stroke="#ded6c9" stroke-width="1.5"/>
 <text x="19" y="38" class="title">The Playbook feedback loop</text><g transform="translate(20 65) scale(1)">
-<path d="M0 0H27" stroke="#1c1b1e" stroke-width="1.8"/><circle cx="13.5" r="3.5" fill="#1c1b1e" stroke="#fdfbf6"/>
+<path d="M0 0H27" stroke="#1c1b1e" stroke-width="1.8"/><circle cx="13.5" r="3.5" fill="#1c1b1e" stroke="#faf9f5"/>
 <text class="key" x="35" y="4">EVALUATION</text>
-<path d="M132 0H159" stroke="#f65410" stroke-width="2"/><circle cx="145.5" r="3.5" fill="#f65410" stroke="#fdfbf6"/>
+<path d="M132 0H159" stroke="#f65410" stroke-width="2"/><circle cx="145.5" r="3.5" fill="#f65410" stroke="#faf9f5"/>
 <text class="key" x="167" y="4">DEV FEEDBACK</text>
-<rect x="283" y="-5.5" width="19" height="11" fill="url(#hatch)" stroke="#c2c6cb"/><text class="key" x="310" y="4">REPORT ONLY</text></g><path d="M18 86H428" stroke="#e5dfd4"/><g transform="translate(95 152)"><rect x="-67.0" y="-41" width="146" height="70" rx="4" fill="#fdfbf6" stroke="#ff7039" stroke-width="1.3"/><rect x="-70.0" y="-38" width="146" height="70" rx="4" fill="#fdfbf6" stroke="#ff7039" stroke-width="1.3"/><rect x="-73.0" y="-35" width="146" height="70" rx="4" fill="#fff5ef" stroke="#ff7039" stroke-width="1.3"/><text class="node r" y="-5">Playbook</text><text y="18">Decision rules</text></g>
-<g transform="translate(310 152)"><rect x="-96.0" y="-35" width="192" height="70" rx="4" fill="#fdfbf6" stroke="#ff7039" stroke-width="1.3"/><text class="node" y="-5">Research agent</text><text y="18">Reviews six Dev pairs</text></g>
-<g transform="translate(95 258)"><rect x="-73.0" y="-35" width="146" height="70" rx="4" fill="#fdfbf6" stroke="#b7b9bf" stroke-width="1.3"/><text class="node" y="-5">Evaluator</text><text y="18">Fixed model</text></g>
-<g transform="translate(310 258)"><rect x="-96.0" y="-35" width="192" height="70" rx="4" fill="#fdfbf6" stroke="#b7b9bf" stroke-width="1.3"/><text class="node" y="-5">Ad openings</text><text y="18">A/B</text></g>
-<g transform="translate(95 380)"><rect x="-73.0" y="-35" width="146" height="70" rx="4" fill="#fdfbf6" stroke="#b7b9bf" stroke-width="1.3"/><text class="node" y="7">Scoring</text></g>
-<g transform="translate(310 380)"><rect x="-96.0" y="-35" width="192" height="70" rx="4" fill="#fdfbf6" stroke="#b7b9bf" stroke-width="1.3"/><text class="node" y="-5">Campaign records</text><text y="18">Comparable traffic</text></g>
-<g transform="translate(95 481)"><rect x="-73.0" y="-35" width="146" height="70" rx="4" fill="#fdfbf6" stroke="#b7b9bf" stroke-width="1.3"/><rect x="-72.0" y="-34" width="10" height="68" fill="url(#hatch)"/><text class="node" y="-5">Hidden test</text><text y="18">Report only</text></g>
-<g transform="translate(310 481)"><rect x="-96.0" y="-35" width="192" height="70" rx="4" fill="#fdfbf6" stroke="#ff7039" stroke-width="1.3"/><text class="node" y="-5">Dev feedback</text><text y="18">Picks and winners</text></g>
+<rect x="283" y="-5.5" width="19" height="11" fill="url(#hatch)" stroke="#c2c6cb"/><text class="key" x="310" y="4">REPORT ONLY</text></g><path d="M18 86H428" stroke="#e5dfd4"/><g transform="translate(95 152)"><rect x="-67.0" y="-41" width="146" height="70" fill="#faf9f5" stroke="#ff7039" stroke-width="1.3"/><rect x="-70.0" y="-38" width="146" height="70" fill="#faf9f5" stroke="#ff7039" stroke-width="1.3"/><rect x="-73.0" y="-35" width="146" height="70" fill="#fff5ef" stroke="#ff7039" stroke-width="1.3"/><text class="node r" y="-5">Playbook</text><text y="18">Decision rules</text></g>
+<g transform="translate(310 152)"><rect x="-96.0" y="-35" width="192" height="70" fill="#faf9f5" stroke="#ff7039" stroke-width="1.3"/><text class="node" y="-5">Research agent</text><text y="18">Reviews six Dev pairs</text></g>
+<g transform="translate(95 258)"><rect x="-73.0" y="-35" width="146" height="70" fill="#faf9f5" stroke="#b7b9bf" stroke-width="1.3"/><text class="node" y="-5">Evaluator</text><text y="18">Fixed model</text></g>
+<g transform="translate(310 258)"><rect x="-96.0" y="-35" width="192" height="70" fill="#faf9f5" stroke="#b7b9bf" stroke-width="1.3"/><text class="node" y="-5">Ad openings</text><text y="18">A/B</text></g>
+<g transform="translate(95 380)"><rect x="-73.0" y="-35" width="146" height="70" fill="#faf9f5" stroke="#b7b9bf" stroke-width="1.3"/><text class="node" y="7">Scoring</text></g>
+<g transform="translate(310 380)"><rect x="-96.0" y="-35" width="192" height="70" fill="#faf9f5" stroke="#b7b9bf" stroke-width="1.3"/><text class="node" y="-5">Campaign records</text><text y="18">Comparable traffic</text></g>
+<g transform="translate(95 481)"><rect x="-73.0" y="-35" width="146" height="70" fill="#faf9f5" stroke="#b7b9bf" stroke-width="1.3"/><rect x="-72.0" y="-34" width="10" height="68" fill="url(#hatch)"/><text class="node" y="-5">Hidden test</text><text y="18">Report only</text></g>
+<g transform="translate(310 481)"><rect x="-96.0" y="-35" width="192" height="70" fill="#faf9f5" stroke="#ff7039" stroke-width="1.3"/><text class="node" y="-5">Dev feedback</text><text y="18">Picks and winners</text></g>
 <path d="M214 258H169" class="line"/>
 <path d="M95 187V222" class="line"/>
 <path d="M95 293V344" class="line"/>
