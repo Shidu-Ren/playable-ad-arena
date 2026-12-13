@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=cases3">
-<script defer src="essay.js?v=cases3"></script></head>
+<link rel="stylesheet" href="style.css?v=arena5">
+<script defer src="essay.js?v=arena5"></script></head>
 <body id="top"><a href="#overview" class="skip">Skip to the essay</a><div id="progress"></div>
 <header class="mast shell">
 <div class="marks"><a class="openrsi" href="https://index.openrsi.foundation/" aria-label="OpenRSI Foundation"><img src="assets/openrsi-mark.svg" width="36" height="36" alt=""><span>OpenRSI</span></a><i aria-hidden="true"></i><a href="https://funplus.com/"><img src="assets/funplus-logo.png" width="1195" height="299" alt="FunPlus"></a></div>
@@ -28,12 +28,40 @@
       <a href="https://github.com/OpenRSI-Foundation/OpenRSI-Index/blob/main/CONTRIBUTING.md">RSI-Anything data pipeline ↗</a>
     </div>
 </div>
-<figure class="match" id="match">
-<div class="match-label"><span>Pick the ad with the higher interaction rate</span><button id="pause" type="button" aria-label="Pause clips" class="pause"><i></i></button></div>
-<div class="screen"><video muted playsinline loop preload="auto" poster="assets/openings.jpg" width="964" height="612" id="duel" aria-label="Two openings. A shows a log, saw and switch. B shows a roller on an assembly line."><source src="assets/openings.mp4" type="video/mp4"></video>
-<div class="choices"><button type="button" data-choice="A"><span class="letter">A</span><span class="pick">The saw <i>↗</i></span></button><button type="button" data-choice="B"><span class="letter">B</span><span class="pick">The roller <i>↗</i></span></button></div></div>
-<div class="reveal"><span id="answer" aria-live="polite">Make a pick to reveal the campaign result.</span><button id="reset" type="button" hidden>Reset</button></div>
-<noscript>A won. Its interaction rate was 23.9 pp higher.</noscript></figure>
+<figure class="match" id="match" aria-label="Playable ad arena">
+  <div class="match-label">
+    <span class="eyebrow">Arena <span id="round" aria-live="polite">01 / 05</span></span>
+    <span class="trail" aria-hidden="true"></span>
+    <span id="score"></span>
+    <button id="pause" type="button" aria-label="Pause clips" class="pause"><i></i></button>
+  </div>
+  <figcaption>Pick the ad with the higher interaction rate</figcaption>
+  <div class="choices" id="duel">
+    <button type="button" data-choice="A">
+      <span class="card">
+        <span class="back" aria-hidden="true"><i>A</i></span>
+        <span class="face">
+          <video muted playsinline preload="auto" aria-hidden="true" src="assets/playbook/case-1-2.mp4#t=0.01"></video>
+          <span class="pick"><span class="letter">A</span><span class="pick-name">The saw</span><i aria-hidden="true"></i></span>
+        </span>
+      </span>
+    </button>
+    <button type="button" data-choice="B">
+      <span class="card">
+        <span class="back" aria-hidden="true"><i>B</i></span>
+        <span class="face">
+          <video muted playsinline preload="auto" aria-hidden="true" src="assets/playbook/case-1-1.mp4#t=0.01"></video>
+          <span class="pick"><span class="letter">B</span><span class="pick-name">The roller</span><i aria-hidden="true"></i></span>
+        </span>
+      </span>
+    </button>
+  </div>
+  <div class="reveal">
+    <div><span id="answer" role="status"></span><a id="view-rule" href="#lab" hidden>See the Playbook rule ↗</a></div>
+    <button id="next-pair" type="button" hidden>Next pair →</button>
+  </div>
+  <noscript>A won. Its interaction rate was 23.9 pp higher.</noscript>
+</figure>
 </div>
 <div class="layout shell">
 <aside><nav class="contents" aria-label="Contents"><div class="eyebrow">Contents</div><a href="#overview"><span>01</span>TL;DR</a><a href="#intro"><span>02</span>Introduction</a><a href="#method"><span>03</span>Method: Harnessed RSI</a><a href="#example"><span>04</span>The Art of Action Space</a><a href="#playbook"><span>05</span>Inside the Playbook</a><a href="#results"><span>06</span>Learning from Clean Data</a><a href="#next"><span>07</span>What’s Next</a><a href="#acknowledgements"><span>08</span>Acknowledgements</a><a href="#citation"><span>09</span>Citation</a></nav></aside>
@@ -80,7 +108,7 @@
 </section>
 <section id="playbook"><span id="features"></span>
 <h2>Inside the Playbook</h2>
-<p>In the opening example, v07 picked the roller. The Playbook had grouped sawmills with machines that run on their own. In v08, the agent made an exception for a machine waiting for a tap. Given the same footage, the evaluator switched to the saw.</p>
+<p>In the first matchup, v07 picked the roller. The Playbook had grouped sawmills with machines that run on their own. In v08, the agent made an exception for a machine waiting for a tap. Given the same footage, the evaluator switched to the saw.</p>
 <p>A similar idea runs through the next two examples. Give players the means to act, whether that’s cash to spend at a dock or goods to sell to a waiting customer.</p>
 <figure id="lab" class="plate livecases">
 <div role="tablist" aria-label="Compare three Playbook rules" class="case-tabs">

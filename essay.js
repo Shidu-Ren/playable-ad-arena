@@ -24,44 +24,144 @@ function readPosition() {
 window.addEventListener('scroll',readPosition,{passive:true});
 window.addEventListener('resize',readPosition);
 window.addEventListener('load',readPosition);
-function shortLoop(video,button) {
-  let requested = !reduced.matches, onScreen = false;
-  const update = () => {
-    button.classList.toggle('play',video.paused);
-    button.setAttribute('aria-label',video.paused ? 'Play clips' : 'Pause clips');
-  };
-  const sync = () => {
-    if (requested && onScreen && !document.hidden) video.play().catch(update);
-    else video.pause();
-  };
-  video.muted = true;
-  video.addEventListener('play',update);
-  video.addEventListener('pause',update);
-  button.onclick = () => {requested = video.paused; sync()};
-  new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;sync()},{threshold:.18}).observe(video);
-  document.addEventListener('visibilitychange',sync);
-  update();
-}
-shortLoop($('#duel'),$('#pause'));
-const intro = $('#answer').textContent;
-function pick(choice) {
-  const answered = Boolean(choice);
-  $('#match').classList.toggle('answered',answered);
-  $('#reset').hidden = !answered;
-  for (const btn of $$('.choices button')) {
-    const a = btn.dataset.choice;
-    btn.classList.toggle('selected',a===choice);
-    btn.classList.toggle('winner',answered && a==='A');
-    btn.setAttribute('aria-pressed',String(a===choice));
-    btn.querySelector('i').textContent = !answered?'↗':(a==='A'?'✓':'');
+// Three rounds share their clips, labels and outcomes with Figure 3.
+{
+  const examples = $$('#lab .case').map(panel => ({
+    tab: document.getElementById(panel.getAttribute('aria-labelledby')),
+    gap: panel.querySelector('.outcome span:last-child').textContent.slice(1),
+    clips: Array.from(panel.querySelectorAll('.cut'), cut => ({
+      label: cut.querySelector('span').textContent,
+      source: cut.querySelector('video').getAttribute('src'),
+      won: cut.classList.contains('won')
+    }))
+  }));
+  // The two extra campaign matchups use the same rounding as Figure 3.
+  const pairs = [
+    examples[0],
+    {gap:'12.2 pp', clips:[
+      {label:'The arrow', source:'assets/playbook/reef-a.mp4#t=0.01'},
+      {label:'The school of fish', source:'assets/playbook/reef-b.mp4#t=0.01', won:true}
+    ]},
+    examples[1], examples[2],
+    {gap:'14.6 pp', clips:[
+      {label:'The switch', source:'assets/playbook/mill-b.mp4#t=0.01'},
+      {label:'The grinder', source:'assets/playbook/mill-a.mp4#t=0.01', won:true}
+    ]}
+  ];
+  const match = $('#match'), choices = $$('#duel button'), clips = $$('#duel video');
+  const pause = $('#pause'), next = $('#next-pair'), detail = $('#view-rule');
+  const trail = pairs.map(() => $('.match .trail').appendChild(document.createElement('i')));
+  const counter = n => String(n).padStart(2,'0');
+  let round = 0, score = 0, answered = false, ready = false;
+  let playing = !reduced.matches, visible = false, generation = 0;
+
+  function playback() {
+    const id = ++generation;
+    pause.classList.toggle('play', !playing);
+    pause.setAttribute('aria-label', playing ? 'Pause clips' : 'Play clips');
+    if (!ready || !playing || !visible || document.hidden) {
+      clips.forEach(v => v.pause());
+      return;
+    }
+    Promise.all(clips.filter(v => !v.ended).map(v => v.play())).catch(() => {
+      if (id !== generation) return;
+      playing = false;
+      playback();
+    });
   }
-  $('#answer').textContent = !answered ? intro : (choice==='A'
-    ? 'You picked the winner. A led by 23.9 pp.'
-    : 'You picked B, as v07 did. A led by 23.9 pp.');
+
+  function retryPrompt() {
+    $('#answer').textContent = 'Couldn’t load both ads.';
+    next.textContent = 'Retry ↻';
+    next.hidden = false;
+  }
+  function reveal() {
+    if (ready || !visible || !clips.every(v => v.readyState >= 2)) return;
+    ready = true;
+    next.hidden = true;
+    match.classList.add('ready');
+    choices.forEach(button => button.removeAttribute('aria-disabled'));
+    $('#answer').textContent = '';
+    playback();
+  }
+  for (const video of clips) {
+    video.addEventListener('loadeddata', reveal);
+    video.addEventListener('canplay', reveal);
+    video.onended = () => {
+      if (!clips.every(v => v.ended)) return;
+      clips.forEach(v => v.currentTime = 0);
+      playback();
+    };
+    video.onerror = () => { if (!answered) retryPrompt(); };
+  }
+  pause.onclick = () => {
+    playing = !playing;
+    playback();
+  };
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !ready) reveal();
+    else playback();
+  }).observe($('#duel'));
+  document.addEventListener('visibilitychange', playback);
+  reduced.addEventListener('change', () => { playing = !reduced.matches; playback(); });
+
+  function showPair(retry = false) {
+    answered = ready = false;
+    playback();
+    next.hidden = detail.hidden = true;
+    match.classList.remove('answered','ready');
+    $('#round').textContent = counter(round + 1) + ' / ' + counter(pairs.length);
+    $('#answer').textContent = 'Loading clips…';
+    $('#score').textContent = round ? score + ' of ' + round + ' correct' : '';
+    if (!round) trail.forEach(mark => mark.className = '');
+    trail[round].className = 'current';
+    choices.forEach((button,i) => {
+      const clip = pairs[round].clips[i];
+      button.querySelector('.pick-name').textContent = clip.label;
+      button.classList.remove('winner', 'selected');
+      button.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-disabled','true');
+      if (retry || clips[i].getAttribute('src') !== clip.source) clips[i].src = clip.source;
+    });
+    if (clips.some(v => v.error)) retryPrompt();
+    else reveal();
+  }
+
+  function pick(index) {
+    if (!ready || answered) return;
+    answered = true;
+    const pair = pairs[round], right = pair.clips[index].won;
+    if (right) score++;
+    trail[round].className = right ? 'hit' : 'miss';
+    match.classList.add('answered');
+    choices.forEach((button,i) => {
+      button.classList.toggle('selected', i === index);
+      button.classList.toggle('winner', !!pair.clips[i].won);
+      button.setAttribute('aria-pressed', String(i === index));
+      button.setAttribute('aria-disabled','true');
+    });
+    const winner = pair.clips[0].won ? 'A' : 'B';
+    $('#answer').textContent = (right ? 'Correct. ' : 'You picked ' + choices[index].dataset.choice + '. ') +
+      winner + ' won by ' + pair.gap + '.';
+    $('#score').textContent = score + ' of ' + (round + 1) + ' correct';
+    next.textContent = round + 1 === pairs.length ? 'Play again ↻' : 'Next pair →';
+    next.hidden = false;
+    detail.hidden = !pair.tab;
+    if (document.activeElement.matches('#duel button:focus-visible')) next.focus({preventScroll:true});
+  }
+  choices.forEach((button,i) => { button.onclick = () => pick(i); });
+  detail.onclick = () => pairs[round].tab?.click();
+  next.onclick = () => {
+    if (answered) {
+      round = (round + 1) % pairs.length;
+      if (!round) score = 0;
+      showPair();
+    } else showPair(true);
+    choices[0].focus({preventScroll:true});
+  };
+  showPair();
 }
-pick();
-for (const b of $$('.choices button')) b.onclick = () => pick(b.dataset.choice);
-$('#reset').onclick=()=>{pick(); $('#duel').currentTime=0; $('.choices button').focus({preventScroll:true})};
 
 // Show measured scores with a shared cursor. The peak labels stay fixed.
 for (const figure of $$('.curves')) {
