@@ -24,7 +24,7 @@ function readPosition() {
 window.addEventListener('scroll',readPosition,{passive:true});
 window.addEventListener('resize',readPosition);
 window.addEventListener('load',readPosition);
-// Three rounds share their clips, labels and outcomes with Figure 3.
+// Three rounds share their clips, labels and outcomes with Figure 4.
 {
   const examples = $$('#lab .case').map(panel => ({
     gap: panel.querySelector('.outcome span:last-child').textContent.slice(1),
@@ -291,7 +291,7 @@ for (const figure of $$('.curves')) {
   reset();
 }
 
-// Figure 3. Only play the visible pair and keep its two clips in sync.
+// Figure 4. Only play the visible pair and keep its two clips in sync.
 {
   const tabs=[...document.querySelectorAll('.case-tabs button')];
   function openExample(next,focus) {
@@ -410,7 +410,7 @@ for (const figure of $$('.curves')) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
 }
 
-// Figure 2. Trace the arrows in the active diagram without importing its styles.
+// Figure 3. Trace the arrows in the active diagram without importing its styles.
 {
   const surface = $('#research-round a');
   const image = surface.querySelector('img');

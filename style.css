@@ -334,7 +334,7 @@ blockquote{margin:32px 0;padding-left:23px;border-left:2px solid var(--accent);f
 @media(max-width:760px){.architecture a{max-width:446px;margin-inline:auto}}
 #arena,#lab,#features{scroll-margin-top:84px}
 
-/* Figure 3. Paired campaign clips and Playbook excerpts. */
+/* Figure 4. Paired campaign clips and Playbook excerpts. */
 .plate.livecases{margin-block:29px 0;border-top:0;padding-top:0;border-bottom:0}
 .case{display:grid;grid-template-columns:47.5% 1fr;grid-template-rows:auto auto;column-gap:4.6%;align-content:center}
 .duo{grid-area:1/1/3/2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-self:center}
