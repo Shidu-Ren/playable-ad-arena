@@ -503,86 +503,116 @@ for (const figure of $$('.curves')) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
 }
 
-// Figure 3. Trace the arrows in the active diagram without importing its styles.
+// Figure 3. Animate the actual routes in the active layout. The standalone SVG
+// still works as a full-size figure without motion or JavaScript.
 {
   const surface = $('#research-round a');
   const image = surface.querySelector('img');
-  const label = surface.getAttribute('aria-label');
-  const stages = [[0,470],[0,470],[790,530],[480,840],[1600,450],[1600,620],[2410,850],[3750,510]];
-  const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
-  let tracks = [], frame, last = -Infinity, generation = 0;
+  const original = surface.getAttribute('aria-label');
+  const svg = (tag, attrs={}) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  };
+  const stages = [
+    [0, 680], [140, 540], [1050, 810], [780, 1080],
+    [2220, 650], [2220, 940], [3330, 1040], [4800, 810]
+  ];
+  let frame, generation = 0, tracks=[], pulses=[], last=-Infinity;
+  let visible=false, introduced=false;
 
-  async function prepare() {
-    const request = ++generation;
+  async function prepare(){
+    const request=++generation;
     cancelAnimationFrame(frame);
-    tracks = [];
+    tracks=[];pulses=[];
     surface.querySelector('.motion-layer')?.remove();
     surface.removeAttribute('role');
-    surface.setAttribute('aria-label', label);
-    surface.href = image.currentSrc;
-    if (reduced.matches || !image.currentSrc) return;
-    const response = await fetch(image.currentSrc, {cache:'force-cache'});
-    if (!response.ok) return;
-    const diagram = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
-    const paths = Array.from(diagram.querySelectorAll('path.line'));
-    if (request !== generation || paths.length !== stages.length) return;
-
-    const layer = svg('svg');
-    layer.classList.add('motion-layer');
-    layer.setAttribute('aria-hidden', 'true');
-    layer.setAttribute('viewBox', diagram.documentElement.getAttribute('viewBox'));
-    tracks = paths.map((source, i) => {
-      const path = svg('path'), dot = svg('circle');
-      path.setAttribute('d', source.getAttribute('d'));
-      if (source.classList.contains('update')) dot.classList.add('revision');
-      const offset = source.parentElement.getAttribute('transform');
-      if (offset) dot.setAttribute('transform', offset);
-      dot.setAttribute('r', '4.4');
-      dot.setAttribute('opacity', '0');
-      layer.append(dot);
-      const [start, duration] = stages[i];
-      return {path, dot, start, duration, length:path.getTotalLength()};
+    surface.setAttribute('aria-label',original);
+    surface.href=image.currentSrc || image.src;
+    if(reduced.matches || !image.currentSrc)return;
+    const response=await fetch(image.currentSrc,{cache:'force-cache'});
+    if(!response.ok)return;
+    const doc=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
+    const view=doc.documentElement.getAttribute('viewBox');
+    const paths=[...doc.querySelectorAll('path.line')];
+    if(request!==generation || paths.length!==stages.length)return;
+    const mobile=view==='0 0 450 731';
+    const layer=svg('svg',{class:'motion-layer','aria-hidden':'true',viewBox:view});
+    const replay=svg('g',{transform:mobile?'translate(367 14) scale(.82)':'translate(850 16)'});
+    replay.append(svg('path',{d:'M0 0H90V33H0Z',fill:'#ffcf51'}));
+    replay.append(svg('path',{d:'M11 11V18H18L15 15A5 5 0 1 1 15 20H12A8 8 0 1 0 13 13Z',fill:'#153e33'}));
+    const word=svg('text',{x:31,y:22,fill:'#153e33',style:'font:650 16px var(--sans)'});
+    word.textContent='Replay';
+    replay.append(word);layer.append(replay);
+    tracks=paths.map((route,i)=>{
+      const path=svg('path',{d:route.getAttribute('d')});
+      const token=svg('g',{opacity:0});
+      const color=route.classList.contains('update')?'#da4609':'#0f5444';
+      token.append(svg('path',{d:'M0 -11L11 0L0 11L-11 0Z',fill:color,stroke:'#fffdf5','stroke-width':2}),
+        svg('path',{d:'M0 -5L5 0L0 5L-5 0Z',fill:'#ffcf51'}));
+      layer.append(token);
+      const [start,duration]=stages[i];
+      return {path,token,start,duration,length:path.getTotalLength()};
+    });
+    // Each arriving message briefly marks the receiving station.
+    const points=mobile?[[108,311],[108,470],[307,630],[108,630],[307,153],[108,153]]:
+                        [[331,296],[601,296],[834,296],[782,461],[601,133],[331,133]];
+    pulses=points.map(([x,y],i)=>{
+      const glow=svg('g',{opacity:0,transform:'translate('+x+' '+y+')'});
+      const marks=svg('path',{fill:i>=2&&i!==3?'#ef671b':'#e3a020',
+        d:'M-43-21h3v5h5v3h-5v5h-3v-5h-5v-3h5ZM38-26h3v4h4v3h-4v4h-3v-4h-4v-3h4Z'});
+      glow.append(marks);layer.append(glow);
+      return {glow,marks,start:[680,1860,2870,3160,4370,5610][i]};
     });
     surface.append(layer);
-    surface.setAttribute('role', 'button');
-    surface.setAttribute('aria-label', 'Replay the Playbook feedback loop');
+    surface.setAttribute('role','button');
+    surface.setAttribute('aria-label','Replay the Playbook feedback loop');
+    last=-Infinity;
+    intro();
   }
-
-  function play() {
-    if (!tracks.length || reduced.matches || performance.now() - last < 500) return;
-    last = performance.now();
+  function play(){
+    if(!tracks.length || reduced.matches || performance.now()-last<500)return;
+    introduced=true;
     cancelAnimationFrame(frame);
-    function trace(now) {
-      let pending = false;
-      for (const {path, dot, start, duration, length} of tracks) {
-        const t = (now - last - start) / duration;
-        if (t < 1) pending = true;
-        if (t >= 0 && t <= 1) {
-          const point = path.getPointAtLength(length * t);
-          dot.setAttribute('cx', point.x);
-          dot.setAttribute('cy', point.y);
+    last=performance.now();
+    function tick(now){
+      const elapsed=now-last;
+      for(const {start,duration,token,path,length} of tracks){
+        const t=(elapsed-start)/duration;
+        if(t>=0 && t<=1){
+          const pt=path.getPointAtLength(length*t);
+          token.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
         }
-        dot.setAttribute('opacity', Math.max(0, Math.min(1, 8*t, 8*(1-t))));
+        token.setAttribute('opacity',Math.max(0,Math.min(1,t*10,(1-t)*10)));
       }
-      if (pending) frame = requestAnimationFrame(trace);
+      for(const {glow,marks,start} of pulses){
+        const t=(elapsed-start)/530;
+        glow.setAttribute('opacity',t>0 && t<1?Math.sin(Math.PI*t):0);
+        if(t>0 && t<1) marks.setAttribute('transform','translate(0 '+(-Math.round(t*9))+')');
+      }
+      if(elapsed<6150)frame=requestAnimationFrame(tick);
     }
-    frame = requestAnimationFrame(trace);
+    frame=requestAnimationFrame(tick);
   }
-
-  // The linked static figure stays available without motion or on a network error.
-  const refresh = () => prepare().catch(() => {});
-  image.addEventListener('load', refresh);
-  if (image.complete) refresh();
-  reduced.addEventListener('change', refresh);
-  surface.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
-  surface.addEventListener('click', e => {
-    if (!tracks.length || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    play();
+  function intro(){if(visible && !introduced)play()}
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(([e])=>{
+      visible=e.intersectionRatio>=.52;
+      if(visible)intro();
+    },{threshold:[0,.52]});
+    observer.observe(surface);
+  }
+  const refresh=()=>prepare().catch(()=>{});
+  image.addEventListener('load',refresh);
+  if(image.complete)refresh();
+  reduced.addEventListener('change',refresh);
+  surface.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()});
+  surface.addEventListener('click',e=>{
+    if(!tracks.length || e.ctrlKey || e.metaKey || e.shiftKey)return;
+    e.preventDefault();play();
   });
-  surface.addEventListener('keydown', e => {
-    if (e.key !== ' ' || !tracks.length) return;
-    e.preventDefault();
-    play();
+  surface.addEventListener('keydown',e=>{
+    if(e.key!==' ' || !tracks.length)return;
+    e.preventDefault();play();
   });
 }
