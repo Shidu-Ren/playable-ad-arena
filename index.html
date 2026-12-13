@@ -11,8 +11,8 @@
 <link rel="alternate icon" type="image/png" href="assets/favicon.png?v=20261014">
 <link rel="preload" href="assets/fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=arena9">
-<script defer src="essay.js?v=arena9"></script></head>
+<link rel="stylesheet" href="style.css?v=arena10">
+<script defer src="essay.js?v=arena10"></script></head>
 <body id="top"><a href="#overview" class="skip">Skip to the essay</a><div id="progress"></div>
 <header class="mast shell">
 <div class="marks"><a class="openrsi" href="https://index.openrsi.foundation/" aria-label="OpenRSI Foundation"><img src="assets/openrsi-mark.svg" width="36" height="36" alt=""><span>OpenRSI</span></a><i aria-hidden="true"></i><a href="https://funplus.com/"><img src="assets/funplus-logo.png" width="1195" height="299" alt="FunPlus"></a></div>
@@ -82,63 +82,20 @@
       </ul>
     </div>
 <figure class="plate campaign" id="campaign-to-playbook" aria-labelledby="campaign-title">
-  <div class="campaign-head">
-    <h3 id="campaign-title">From campaign data to creative intelligence</h3>
-    <div class="campaign-controls" hidden>
-      <button type="button" class="replay-edit" title="Replay animation" aria-label="Replay Figure 1 without sound">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 5"/></svg>
-      </button>
-      <button type="button" class="hear-edit" title="Replay with sound" aria-label="Replay Figure 1 with sound">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/><path class="sound-on" d="M16 9a4.5 4.5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
-      </button>
-      <audio preload="none" src="assets/playbook-edit.mp3"></audio>
-    </div>
+  <h3 id="campaign-title">Which game ad should be promoted<br> to maximize <em>click rate?</em></h3>
+  <div class="ad-mosaic">
+    <button type="button" aria-label="Preview ad 1. The saw and its red switch" data-clip="assets/playbook/case-1-2.mp4"><img src="assets/saw.jpg" width="390" height="694" alt="The saw and its red switch"></button>
+    <button type="button" aria-label="Preview ad 2. Trucks arriving at the dock" data-clip="assets/playbook/case-2-2.mp4"><img src="assets/trucks.jpg" width="390" height="694" alt="Trucks arriving at the dock"></button>
+    <button type="button" aria-label="Preview ad 3. A school of fish swimming upstream" data-clip="assets/playbook/reef-b.mp4"><img src="assets/fish.jpg" width="390" height="694" alt="A school of fish swimming upstream"></button>
+    <button type="button" aria-label="Preview ad 4. Customers waiting at a counter" data-clip="assets/playbook/case-3-1.mp4"><img src="assets/queue.jpg" width="390" height="694" alt="Customers waiting at a counter"></button>
+    <button type="button" aria-label="Preview ad 5. Logs passing through a grinder" data-clip="assets/playbook/mill-a.mp4"><img src="assets/grinder.jpg" width="390" height="694" alt="Logs passing through a grinder"></button>
+    <button type="button" aria-label="Preview ad 6. A shop with goods ready to sell" data-clip="assets/playbook/case-3-2.mp4"><img src="assets/shop.jpg" width="390" height="694" alt="A shop with goods ready to sell"></button>
+    <button type="button" aria-label="Preview ad 7. A log approaching a switch-operated saw" data-clip="assets/playbook/mill-b.mp4"><img src="assets/switch.jpg" width="390" height="694" alt="A log approaching a switch-operated saw"></button>
+    <button type="button" aria-label="Preview ad 8. A player carrying cash to the dock" data-clip="assets/playbook/case-2-1.mp4"><img src="assets/cash.jpg" width="390" height="694" alt="A player carrying cash to the dock"></button>
+    <button type="button" aria-label="Preview ad 9. A roller processing logs" data-clip="assets/playbook/case-1-1.mp4"><img src="assets/roller.jpg" width="390" height="694" alt="A roller processing logs"></button>
+    <button type="button" aria-label="Preview ad 10. An arrow pointing to a purchase" data-clip="assets/playbook/reef-a.mp4"><img src="assets/arrow.jpg" width="390" height="694" alt="An arrow pointing to a purchase"></button>
   </div>
-  <div class="campaign-flow">
-    <div class="campaign-pair">
-      <div class="step-name">Campaign result</div>
-      <div class="ad-stills">
-        <div>
-          <img src="assets/saw.jpg" alt="A hand points to the saw’s red switch." width="390" height="694">
-          <span>A</span>
-          <svg class="winner-trace" aria-hidden="true" fill="none">
-            <rect x="0" y="0" width="100%" height="100%" rx="2" pathLength="1"/>
-            <rect x="0" y="0" width="100%" height="100%" rx="2" pathLength="1" class="ink-tip"/>
-          </svg>
-        </div>
-        <div>
-          <img src="assets/roller.jpg" alt="The roller is already processing logs." width="390" height="694">
-          <span>B</span>
-        </div>
-      </div>
-      <div class="ad-verdict">A wins by 23.9 pp</div>
-    </div>
-    <div class="campaign-revision">
-      <div class="step-name">Playbook revision</div>
-      <ol class="edit-notes">
-        <li>
-          <div><span>v07</span> <s>Picked B</s></div>
-          <p>The Playbook treated the saw as a machine that runs on its own.</p>
-        </li>
-        <li>
-          <div><span>v08</span> Picked A</div>
-          <p>The agent added an exception for machines waiting for a tap.</p>
-        </li>
-      </ol>
-    </div>
-    <div class="campaign-result">
-      <div class="step-name">Design principle</div>
-      <div class="principle">Leave the <em>first move<svg viewBox="0 0 184 13" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M2 7Q20 5 44 5L58 4.6Q98 3 116 3L142 2.1L147 2.5Q167 2 183 4.5L179 5.3L182 6.2Q124 6 85 8L83 7.5L59 9L40 8.8Q15 10 2 10.8Z"/>
-        <path d="M4 12Q43 9 60 10Q112 6 171 7.5Q69 9 4 12" opacity=".7"/>
-      </svg></em> to the player.</div>
-      <div class="run-result">
-        <div class="score-line">45% <svg viewBox="0 0 45 18" aria-label="to" role="img"><path d="M1 9H43M35 2L43 9L35 16"/></svg> <span>77%</span></div>
-        <div>Hidden test accuracy</div>
-      </div>
-    </div>
-  </div>
-  <figcaption><b>Figure 1</b><span>A single missed prediction reveals a design principle: leave the first move to the player. As these insights accumulated in the Playbook, Opus 5.5’s prediction accuracy improved from 45% to 77% over <a href="#opus-hidden-progress">ten revisions</a>.</span></figcaption>
+  <figcaption><b>Figure 1</b><span>Ten playable ads for the same game. We compare them in pairs by interaction rate, the share of impressions in which a viewer interacted with the ad.</span></figcaption>
 </figure>
 </section>
 <section id="intro"><h2>Introduction</h2>
@@ -244,7 +201,7 @@
 <h3 id="acknowledgements">Acknowledgements</h3>
       <p>Led by Shidu Ren and Fengqing Jiang, with Yuetai Li, Yichen Feng, Cara Li, Xinyang Han, and Hui Qiao. Thanks to the FunPlus creative and user-acquisition teams for partnering on live campaign validation and bringing the Playbook workflow into creative reviews.</p>
 <details><summary>Media and sound credits</summary>
-<p>The opening clips come from the OpenRSI × FunPlus project and are cropped for comparison. Figure 1 reuses the three sound effects from the video for X. Music is exclusive to the video.</p>
+<p>The opening clips come from the OpenRSI × FunPlus project and are cropped for comparison. The music and sound effects below are used in the video for X.</p>
 <p>“Fluffing a Duck” by <a href="https://incompetech.com/">Kevin MacLeod</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Music excerpt mixed with effects from <a href="https://freesound.org/people/MBPiM/sounds/351145/">MBPiM</a>, <a href="https://freesound.org/people/IanStarGem/sounds/278205/">IanStarGem</a>, <a href="https://freesound.org/people/bassmosphere/sounds/384698/">bassmosphere</a> (CC0).</p></details>
 <h3 id="citation">Citation</h3>
       <p>Use this BibTeX entry to cite the article:</p>

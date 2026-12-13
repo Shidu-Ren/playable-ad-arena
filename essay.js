@@ -346,68 +346,44 @@ for (const figure of $$('.curves')) {
   }
 }
 
-// Figure 1. Scroll and pointer replays are silent. Sound is opt-in for one pass.
+// Figure 1. Only fetch a clip when requested. One muted preview at a time.
 {
-  const figure = $('#campaign-to-playbook');
-  const controls = figure.querySelector('.campaign-controls');
-  const replay = controls.querySelector('.replay-edit');
-  const listen = controls.querySelector('.hear-edit');
-  const audio = controls.querySelector('audio');
-  const flow = figure.querySelector('.campaign-flow');
-  let played = false;
-
-  function animate(inkOnly = false) {
-    flow.classList.toggle('ink-only', inkOnly);
-    flow.classList.remove('campaign-motion');
-    void flow.offsetWidth;
-    flow.classList.add('campaign-motion');
-    played = true;
+  const mosaic = $('.ad-mosaic');
+  const preview = document.createElement('video');
+  preview.muted = true;
+  preview.playsInline = true;
+  preview.disablePictureInPicture = true;
+  preview.setAttribute('aria-hidden','true');
+  function stopPreview() {
+    preview.pause();
+    preview.remove();
   }
-  function soundState(on) {
-    listen.classList.toggle('sounding', on);
-    listen.title = on ? 'Mute' : 'Replay with sound';
-    listen.setAttribute('aria-label', on ? 'Mute Figure 1' : 'Replay Figure 1 with sound');
+  function playAd(tile) {
+    if (preview.parentNode === tile) return;
+    stopPreview();
+    preview.poster = tile.querySelector('img').src;
+    preview.src = tile.dataset.clip;
+    tile.append(preview);
+    preview.play().catch(error => {
+      if (error.name !== 'AbortError' && preview.parentNode === tile) stopPreview();
+    });
   }
-  function silence() {
-    audio.pause();
-    soundState(false);
-  }
-  function preferences() {
-    silence();
-    controls.hidden = reduced.matches;
-    flow.classList.remove('campaign-motion');
-  }
-  preferences();
-  reduced.addEventListener('change', preferences);
-  replay.addEventListener('click', () => { silence(); animate(); });
-  listen.addEventListener('click', async () => {
-    if (!audio.paused) return silence();
-    audio.currentTime = 0;
-    try {
-      await audio.play();
-      if (audio.paused) return;
-      soundState(true);
-      animate();
-    } catch (error) {
-      if (error.name !== 'AbortError') {
-        listen.hidden = true;
-        animate();
-      }
-    }
-  });
-  audio.addEventListener('ended', silence);
-  // On hover, retrace the marks without fading the text under the pointer.
-  flow.addEventListener('pointerenter', e => {
-    if (played && e.pointerType === 'mouse' && !reduced.matches && audio.paused && !flow.getAnimations({subtree:true}).length) animate(true);
-  });
-  flow.addEventListener('click', () => {
-    if (!reduced.matches && audio.paused && !window.getSelection().toString()) animate();
+  preview.addEventListener('ended', stopPreview);
+  Array.from(mosaic.children).forEach((tile,i) => {
+    tile.style.setProperty('--order', i);
+    tile.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse' && !reduced.matches) playAd(tile);
+    });
+    tile.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse' && preview.parentNode === tile) stopPreview();
+    });
+    tile.addEventListener('click', () => preview.parentNode === tile ? stopPreview() : playAd(tile));
   });
   new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) silence();
-    if (!played && !reduced.matches && entry.intersectionRatio >= .55) animate();
-  }, {threshold:[0,.55]}).observe(flow);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
+    if (entry.isIntersecting) mosaic.classList.add('entered');
+    else stopPreview();
+  }).observe(mosaic);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
 }
 
 // Figure 3. Trace the arrows in the active diagram without importing its styles.
