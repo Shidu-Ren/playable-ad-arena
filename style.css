@@ -225,6 +225,104 @@ blockquote{margin:32px 0;padding-left:23px;border-left:2px solid var(--accent);f
 #notes{padding-bottom:8px}
 @media(min-width:966px){.contents a{display:flex;align-items:baseline;padding-right:10px}}
 
+/* Figure 1. Campaign evidence, a Playbook edit and the outcome of the full run. */
+.campaign{container-type:inline-size}
+.campaign-head,.campaign-controls,.step-name,.score-line{display:flex;align-items:center}
+.campaign-head{justify-content:space-between;gap:8px;margin-bottom:24px}
+.campaign-head h3{margin:0;font:510 clamp(22px,3.57cqw,29px)/1.12 var(--serif);letter-spacing:-.035em}
+.campaign-controls[hidden],.campaign-controls button[hidden],.campaign-controls .sound-on,.hear-edit.sounding .sound-off{display:none}
+.hear-edit.sounding .sound-on{display:block}
+.campaign-controls{margin-right:-7px;flex-shrink:0}
+.campaign-controls button{width:34px;height:34px;display:grid;place-items:center;color:var(--sub)}
+.campaign-controls :is(button:hover,.sounding){color:var(--accent)}
+.campaign-controls svg,.score-line svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:19px}
+.campaign-flow{display:grid;grid-template-columns:29fr 33fr 29fr;gap:4.5%;border-bottom:1px solid var(--hair);padding:0 0 20px}
+.campaign-flow>div{display:flex;flex-direction:column}
+.step-name{font:600 clamp(11px,1.57cqw,13px)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em;color:var(--sub);gap:10px;margin-bottom:18px;white-space:nowrap}
+.step-name::after{content:"";background:var(--hair);height:1px;flex:auto}
+.campaign-flow>div:not(:last-child) .step-name::after{height:9px;background:linear-gradient(var(--sub),var(--sub)) 0 center/100% 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 9'%3E%3Cpath d='M1 1L7 4.5L1 8' fill='none' stroke='%2368645b'/%3E%3C/svg%3E") right center/8px 9px no-repeat;margin-right:-2.5cqw}
+.ad-stills{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-inline:3px}
+.ad-stills>div{position:relative}
+.ad-stills img{width:100%;height:auto;display:block;aspect-ratio:2/3;object-fit:cover;object-position:center 44%}
+.ad-stills span{position:absolute;top:6px;left:6px;background:var(--paper);color:var(--ink);font:650 14px/1.5 var(--mono);width:1.5em;text-align:center}
+.winner-trace{position:absolute;top:-3px;left:-3px;overflow:visible;width:calc(100% + 6px);height:calc(100% + 6px);stroke:var(--orange);stroke-width:2.3}
+.winner-trace .ink-tip{opacity:0;stroke-linecap:round;stroke-width:4;stroke-dasharray:.024 1}
+.ad-verdict{text-align:center;color:var(--accent);font-size:clamp(16px,2.4cqw,20px);font-weight:590;margin-top:11px}
+.edit-notes{list-style:none;padding:0;display:grid;grid-template-rows:1fr auto;flex:auto;gap:16px}
+.edit-notes li{position:relative;padding-left:22px}
+.edit-notes li::before{position:absolute;content:"";left:0;top:.4em;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box;color:var(--sub)}
+.edit-notes li:last-child::before{background:var(--orange);border-color:var(--orange)}
+.edit-notes li:first-child::after{content:"";position:absolute;top:calc(.4em + 12px);bottom:calc(-12px - .4em);left:3.5px;width:1px;background:var(--hair);transform-origin:top}
+.edit-notes li>div{font-weight:620;line-height:1.2;color:var(--accent)}
+.edit-notes li:first-child>div{color:var(--sub)}
+.edit-notes span{font:500 .86em/1.2 var(--mono);margin-right:8px}
+.edit-notes s{position:relative;text-decoration:none}
+.edit-notes s::after{content:"";position:absolute;inset:45% -4px auto;height:2px;background:var(--orange);transform:rotate(-5deg);border-radius:40%}
+.edit-notes p{font-size:clamp(16px,2.3cqw,18px);line-height:1.32;margin:6px 0 0}
+.principle{font:460 clamp(23px,3.58cqw,31px)/1.12 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.principle em{position:relative;width:max-content;display:block;color:var(--accent);white-space:nowrap}
+.principle svg{position:absolute;left:-2%;bottom:-.11em;fill:var(--orange);width:106%;height:.26em}
+.run-result{border-top:1px solid var(--hair);padding-top:11px;margin-top:auto;color:var(--sub);font-size:clamp(14px,2cqw,16px)}
+.score-line{color:var(--ink);font:500 clamp(30px,4.7cqw,40px)/1.1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.05em;gap:.27em;margin-bottom:3px}
+.score-line span{color:var(--accent)}
+.score-line svg{width:1em;color:var(--sub)}
+@container (max-width:630px){
+  .campaign-head{align-items:flex-start;margin-bottom:21px}
+  .campaign-flow{grid-template-columns:41fr 53fr;gap:22px 6%;padding-bottom:17px}
+  .campaign-flow .campaign-result{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 6%}
+  .campaign-result .step-name{grid-column:1/-1}
+  .campaign-flow .campaign-revision .step-name::after{display:none}
+  .step-name{font-size:clamp(10px,2.95cqw,12px);margin-bottom:13px}
+  .ad-stills{gap:7px}
+  .ad-stills img{aspect-ratio:9/16}
+  .ad-stills span{font-size:12px;top:4px;left:4px}
+  .ad-verdict{font-size:clamp(14px,4.3cqw,17px)}
+  .edit-notes li{padding-left:16px}
+  .edit-notes p{font-size:clamp(15px,4.2cqw,17px);line-height:1.26}
+  .edit-notes li>div{font-size:16px}
+  .principle{font-size:clamp(21px,6cqw,26px)}
+  .run-result{margin-block:auto;border:0;padding:0}
+  .score-line{font-size:clamp(24px,7cqw,34px)}
+}
+@container (min-width:465px) and (max-width:630px){
+  .campaign-flow{grid-template-columns:39fr 55fr}
+  .ad-stills img{aspect-ratio:2/3}
+  .edit-notes{grid-template-rows:1fr 1fr;gap:12px}
+  .edit-notes li:first-child::after{bottom:-.4em}
+}
+@container (max-width:335px){
+  .campaign-head h3{font-size:clamp(18px,6.4cqw,21px);letter-spacing:-.04em}
+  .step-name{letter-spacing:.02em}
+  .campaign-flow{column-gap:4%}
+  .ad-verdict{font-size:13px}
+  .campaign-flow .campaign-result{gap:0 4%}
+  .run-result{font-size:13px}
+  .principle{font-size:19px}
+}
+@media print{.campaign-controls{display:none}}
+
+/* 30 fps timing. The click, correction, new pick and underline land at
+   frames 50, 65, 84 and 116 in the optional sound mix. The page is static
+   by default, so the complete figure is also available in print. */
+@media screen and (prefers-reduced-motion:no-preference){
+  .campaign-motion .winner-trace rect:first-child{stroke-dasharray:1;animation:trace-ad 1.333s .333s cubic-bezier(.65,0,.35,1) backwards,seal-ad .26s 1.666s}
+  .campaign-motion .ink-tip{animation:trace-tip 1.333s .333s cubic-bezier(.65,0,.35,1)}
+  .campaign-motion .ad-verdict{animation:reveal-edit .38s 1.58s backwards}
+  .campaign-motion .edit-notes s::after{animation:ink-stroke .333s 2s ease-out backwards}
+  .campaign-motion .edit-notes li:first-child::after{animation:trace-stem .45s 2.23s ease-in-out backwards}
+  .campaign-motion .edit-notes li:last-child{animation:reveal-edit .44s 2.53s backwards}
+  .campaign-motion .principle{animation:reveal-edit .45s 3.04s backwards}
+  .campaign-motion .principle svg{animation:ink-stroke .333s 3.7s ease-out backwards}
+  .campaign-motion .run-result{animation:reveal-edit .42s 4.17s backwards}
+  .campaign-motion.ink-only :is(.ad-verdict,.edit-notes li:last-child,.principle,.run-result){animation:none}
+}
+@keyframes trace-stem{from{transform:scaleY(0)}}
+@keyframes trace-ad{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes trace-tip{0%{stroke-dashoffset:.024;opacity:0}4%,94%{opacity:1}100%{stroke-dashoffset:-.976;opacity:0}}
+@keyframes seal-ad{25%{stroke-width:3.8;stroke:var(--accent)}}
+@keyframes reveal-edit{from{opacity:.16;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes ink-stroke{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
 .architecture{padding:0;border:0;break-inside:avoid}
 .architecture :is(a,picture,img){display:block}
 .architecture img{width:100%;height:auto}

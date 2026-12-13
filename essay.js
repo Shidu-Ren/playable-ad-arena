@@ -346,6 +346,70 @@ for (const figure of $$('.curves')) {
   }
 }
 
+// Figure 1. Scroll and pointer replays are silent. Sound is opt-in for one pass.
+{
+  const figure = $('#campaign-to-playbook');
+  const controls = figure.querySelector('.campaign-controls');
+  const replay = controls.querySelector('.replay-edit');
+  const listen = controls.querySelector('.hear-edit');
+  const audio = controls.querySelector('audio');
+  const flow = figure.querySelector('.campaign-flow');
+  let played = false;
+
+  function animate(inkOnly = false) {
+    flow.classList.toggle('ink-only', inkOnly);
+    flow.classList.remove('campaign-motion');
+    void flow.offsetWidth;
+    flow.classList.add('campaign-motion');
+    played = true;
+  }
+  function soundState(on) {
+    listen.classList.toggle('sounding', on);
+    listen.title = on ? 'Mute' : 'Replay with sound';
+    listen.setAttribute('aria-label', on ? 'Mute Figure 1' : 'Replay Figure 1 with sound');
+  }
+  function silence() {
+    audio.pause();
+    soundState(false);
+  }
+  function preferences() {
+    silence();
+    controls.hidden = reduced.matches;
+    flow.classList.remove('campaign-motion');
+  }
+  preferences();
+  reduced.addEventListener('change', preferences);
+  replay.addEventListener('click', () => { silence(); animate(); });
+  listen.addEventListener('click', async () => {
+    if (!audio.paused) return silence();
+    audio.currentTime = 0;
+    try {
+      await audio.play();
+      if (audio.paused) return;
+      soundState(true);
+      animate();
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        listen.hidden = true;
+        animate();
+      }
+    }
+  });
+  audio.addEventListener('ended', silence);
+  // On hover, retrace the marks without fading the text under the pointer.
+  flow.addEventListener('pointerenter', e => {
+    if (played && e.pointerType === 'mouse' && !reduced.matches && audio.paused && !flow.getAnimations({subtree:true}).length) animate(true);
+  });
+  flow.addEventListener('click', () => {
+    if (!reduced.matches && audio.paused && !window.getSelection().toString()) animate();
+  });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) silence();
+    if (!played && !reduced.matches && entry.intersectionRatio >= .55) animate();
+  }, {threshold:[0,.55]}).observe(flow);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
+}
+
 // Figure 2. Trace the arrows in the active diagram without importing its styles.
 {
   const surface = $('#research-round a');
