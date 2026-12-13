@@ -75,13 +75,27 @@ h1{font-size:clamp(52px,5.56vw,76px);line-height:1.01;letter-spacing:-.05em;marg
 @keyframes stamp{from{opacity:0;transform:translateY(-6px)}}
 .reveal{margin-top:10px;min-height:51px;gap:8px;line-height:1.3;font-size:16px}
 .answered #answer{font-weight:600}
-#view-rule:not([hidden]){display:block;color:var(--accent);font-size:15px;text-decoration:none;margin-top:3px}
-#view-rule:hover{text-decoration:underline}
+#round-rule{border-top:1px solid var(--hair);margin-top:8px;padding-top:14px;animation:stamp .26s ease-out}
+.rule-meta,.rule-sources{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rule-meta{font:500 12px/1.35 var(--mono);color:var(--sub)}
+#rule-version{color:var(--accent)}
+#round-rule h3{font-size:clamp(20px,4.55cqw,23px);margin:9px 0 6px}
+#rule-example{font:400 17px/1.35 Source,sans-serif;text-wrap:pretty}
+.rule-sources{font-size:15px;margin-top:8px;color:var(--accent)}
+.rule-sources details{margin:0;border:0;font:inherit;min-width:0}
+.rule-sources summary{padding:4px 0;cursor:pointer;width:fit-content;font-weight:550}
+@media(min-width:761px){.lead .opening{align-self:start;margin-top:clamp(0px,calc(12vw - 120px),31px)}}
+.rule-sources details div{margin-top:7px;color:var(--sub);line-height:1.4;border-left:2px solid var(--orange);padding-left:12px}
+#rule-heading:not(:empty){display:block;font-weight:600}
+#view-rule{white-space:nowrap;text-decoration:none}
+.rule-sources summary:hover,#view-rule:hover{text-decoration:underline;text-underline-offset:3px}
 #next-pair{font-weight:600;color:var(--paper);background:var(--ink);white-space:nowrap;min-height:42px;padding:8px 16px;border-radius:3px}
 #next-pair:hover{background:var(--accent)}
 @container(max-width:390px){
   .match-label{gap:9px}.match .eyebrow{font-size:11px}.trail{gap:6px}.trail i{width:6px;height:6px}
-  #score,.reveal,#view-rule:not([hidden]){font-size:14px}
+  #score,.reveal,.rule-sources{font-size:14px}
+  .rule-meta{font-size:11px;flex-wrap:wrap;gap:3px 10px}
+  #rule-example{font-size:16px}
   .match figcaption{margin:5px 0 12px}
   .match .pick{gap:6px;padding:22px 8px 9px;font-size:14px}.match .letter{width:23px;height:23px;font-size:15px}
   .pick i{display:none}#next-pair{padding:7px 10px}

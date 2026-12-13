@@ -35,21 +35,62 @@ window.addEventListener('load',readPosition);
       won: cut.classList.contains('won')
     }))
   }));
-  // The two extra campaign matchups use the same rounding as Figure 3.
+  // The titles and examples paraphrase the rules. Only the excerpts are verbatim.
+  // Picks are the recorded Clean Dev run choices, mapped to the displayed A/B order.
+  const firstMove = {
+    version:'v08',
+    title:'Let the player start the action.',
+    heading:'Paused machine waiting for one tap',
+    quote:'It beats running machinery and machine montages.'
+  };
   const pairs = [
-    examples[0],
-    {gap:'12.2 pp', clips:[
-      {label:'The arrow', source:'assets/playbook/reef-a.mp4#t=0.01'},
-      {label:'The school of fish', source:'assets/playbook/reef-b.mp4#t=0.01', won:true}
-    ]},
-    examples[1], examples[2],
-    {gap:'14.6 pp', clips:[
-      {label:'The switch', source:'assets/playbook/mill-b.mp4#t=0.01'},
-      {label:'The grinder', source:'assets/playbook/mill-a.mp4#t=0.01', won:true}
-    ]}
+    {
+      ...examples[0], rule:firstMove, pick:'A',
+      example:'A leaves the switch for the player to tap. In B, the roller is already turning.'
+    },
+    {
+      gap:'12.2 pp', pick:'B',
+      clips:[
+        {label:'The arrow', source:'assets/playbook/reef-a.mp4#t=0.01'},
+        {label:'The school of fish', source:'assets/playbook/reef-b.mp4#t=0.01', won:true}
+      ],
+      rule:{
+        version:'v02',
+        title:'Use motion to show the goal.',
+        quote:'A dotted arrow to a build tile in an otherwise calm, still scene is weaker than a scene full of purposeful movement.'
+      },
+      example:'A points to a spot on the ground. B opens on a school of fish swimming past, showing players what they could catch.'
+    },
+    {
+      ...examples[1], pick:'B',
+      rule:{
+        version:'v08',
+        title:'Put resources where players can use them.',
+        quote:'The avatar carries a visible stack of cash or goods. Empty dashed plots or price tiles sit right around them, ideally with a guide arrow.'
+      },
+      example:'Both ads lead to the dock. In B, the character already has cash and a place to spend it.'
+    },
+    {
+      ...examples[2], pick:'A',
+      rule:{
+        version:'v09',
+        title:'Make the first sale possible right away.',
+        quote:'If the avatar is empty-handed, there is no ready transaction.'
+      },
+      example:'Both ads show a line of customers. Only in A does the player have goods ready for the first customer.'
+    },
+    {
+      gap:'14.6 pp', rule:firstMove, pick:'A',
+      clips:[
+        {label:'The switch', source:'assets/playbook/mill-b.mp4#t=0.01'},
+        {label:'The grinder', source:'assets/playbook/mill-a.mp4#t=0.01', won:true}
+      ],
+      example:'The rule failed here. Opus chose A’s switch again, just as in round one. B’s running grinder drew a higher interaction rate.'
+    }
   ];
   const match = $('#match'), choices = $$('#duel button'), clips = $$('#duel video');
   const pause = $('#pause'), next = $('#next-pair'), detail = $('#view-rule');
+  const note = $('#round-rule');
   const trail = pairs.map(() => $('.match .trail').appendChild(document.createElement('i')));
   const counter = n => String(n).padStart(2,'0');
   let round = 0, score = 0, answered = false, ready = false;
@@ -109,7 +150,8 @@ window.addEventListener('load',readPosition);
   function showPair(retry = false) {
     answered = ready = false;
     playback();
-    next.hidden = detail.hidden = true;
+    next.hidden = detail.hidden = note.hidden = true;
+    $('#round-rule details').open = false;
     match.classList.remove('answered','ready');
     $('#round').textContent = counter(round + 1) + ' / ' + counter(pairs.length);
     $('#answer').textContent = 'Loading clips…';
@@ -147,6 +189,14 @@ window.addEventListener('load',readPosition);
     $('#score').textContent = score + ' of ' + (round + 1) + ' correct';
     next.textContent = round + 1 === pairs.length ? 'Play again ↻' : 'Next pair →';
     next.hidden = false;
+    const {rule} = pair;
+    $('#rule-version').textContent = 'Playbook ' + rule.version + ' · Rule summary';
+    $('#model-pick').textContent = 'Opus picked ' + pair.pick;
+    $('#rule-title').textContent = rule.title;
+    $('#rule-example').textContent = pair.example;
+    $('#rule-heading').textContent = rule.heading || '';
+    $('#rule-quote').textContent = rule.quote;
+    note.hidden = false;
     detail.hidden = !pair.tab;
     if (document.activeElement.matches('#duel button:focus-visible')) next.focus({preventScroll:true});
   }
