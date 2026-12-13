@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 84" shape-rendering="crispEdges">
+<style>
+@media(prefers-reduced-motion:no-preference){
+ .log{animation:ride 4s steps(66,end) infinite}
+ .second{animation-delay:-2s}
+ .smoke{animation:steam 3.2s steps(14,end) infinite}
+ .puff{animation-delay:-1.6s}
+ .coin{animation:earn 4s steps(20,end) infinite}
+ .worker{animation:bob 1s steps(2,end) infinite}
+ .belt{animation:roll .45s steps(6,end) infinite}
+}
+@keyframes ride{from{transform:translateX(-32px)}to{transform:translateX(34px)}}
+@keyframes steam{from{transform:translate(0,2px);opacity:.9}to{transform:translate(13px,-13px);opacity:0}}
+@keyframes earn{0%,39%,99%,100%{opacity:0}40%,72%{opacity:1}39%{transform:translateY(5px)}72%,99%{transform:translateY(-4px)}}
+@keyframes bob{50%{transform:translateY(-1px)}}
+@keyframes roll{to{transform:translateX(6px)}}
+</style>
+<defs>
+<g id="pine">
+<path fill="#294a3d" d="M-2 0v-5h-6v-4h2v-4h2v-1h-2v-3h2v-4h2v-4h4v4h2v4h2v3h-2v1h2v4h2v4H2v5Z"/>
+<path fill="#38835a" d="M-1-24h2v4h2v4h2v1H2v3h2v3h3v3H-7v-2h2v-4h2v-3h-2v-2h2v-3h2Z"/>
+<path fill="#8fbd54" d="M-1-24h2v4h-1v2h-1v2h-4v-1h2v-3h2ZM-3-14h3v2h-1v2h-2v2h-4v-1h2v-3h2Z"/><path fill="#935b37" d="M-1-5h2v5h-2z"/>
+</g>
+<g id="timber"><path fill="#543527" d="M1 0h19v1h1v6h-1v1H1V7H0V1h1z"/><path fill="#b55226" d="M2 1h17v6H2z"/><path fill="#f58c38" d="M3 1h16v2H3z"/><path fill="#81381d" d="M3 4h8v1H3zM12 6h6v1h-6z"/><path fill="#ffd683" d="M16 1h3v1h1v4h-1v1h-3V6h-1V2h1z"/><path fill="#cb7438" d="M17 3h2v2h-2z"/></g>
+<clipPath id="line"><path d="M39 56h61v14H39z"/></clipPath>
+</defs>
+<path fill="#d1e9e0" d="M7 57h8V48h8v-7h9v-9h8v-8h6v-6h7v7h7v9h8v4h11v-9h8v-8h7v-7h11v8h9v9h8v7h7v-5h7V22h7v-7h5v6h5v9h7v36H7Z"/>
+<path fill="#fffdf1" d="M33 33h7v-9h6v-6h7v7h7v8h-6v-3h-6v4h-5v-4h-4v3ZM87 26v-5h7v-7h11v8h9v5h-9v-4h-4v4h-5v-4h-4v3Z"/>
+<path fill="#95c3a4" d="M9 63h10v-9h12v-7h10v-8h7v5h7v5h18v-5h12v-7h12v-6h10v6h13v7h15v-6h9v-7h10v4h6v34H9Z"/>
+<path fill="#f4ad4b" d="M72 8h8v2h3v3h2v8h-2v3h-3v2h-8v-2h-3v-3h-2v-8h2v-3h3Z"/>
+<path fill="#fffdf3" d="M56 22h6v-3h9v2h6v3H56zM97 6h7V3h8v2h4v3H97z"/>
+<g opacity=".64"><use xlink:href="#pine" x="33" y="58"/><use xlink:href="#pine" x="55" y="57"/><use xlink:href="#pine" x="82" y="57"/><use xlink:href="#pine" x="142" y="54"/></g>
+<path fill="#62823c" d="M1 75h12v-7h12v-7h25v-4h110v27H1Z"/>
+<path fill="#b1cb5e" d="M3 75h12v-6h12v-7h18v4h115v18H3Z"/>
+<path fill="#efd390" d="M25 84v-5h22v-3h69v-5h44v13Z"/>
+<use xlink:href="#pine" transform="translate(146 64) scale(1.65)"/>
+<use xlink:href="#pine" transform="translate(24 71) scale(1.14)"/>
+<use xlink:href="#pine" transform="translate(9 78) scale(.76)"/>
+<use xlink:href="#pine" transform="translate(43 65) scale(1.45)"/>
+<path class="smoke" fill="#9e9e8d" d="M120 15h4v4h-4zM124 13h2v2h-2z"/>
+<path class="smoke puff" fill="#9e9e8d" d="M120 15h4v4h-4z"/>
+<path fill="#392c24" d="M117 38V19h-2v-4h13v4h-2v19Z"/><path fill="#885137" d="M119 19h5v19h-5z"/>
+<path fill="#3b3026" d="M88 41h49v30H88Z"/><path fill="#96502e" d="M90 43h45v26H90Z"/>
+<path fill="#f9b450" d="M90 47h22v22H90Z"/>
+<path fill="#422f29" d="M82 49v-5h4v-5h4v-5h4v-5h4v-5h25v5h4v5h4v5h4v5h5v5h-23L101 32 87 49Z"/>
+<path fill="#db501b" d="M100 26h22v5h4v5h4v5h4v5h-18v-5h-4v-5h-4v-5h-8Z"/>
+<path fill="#ff9443" d="M100 26h22v2h-20v3h-4v5h-4v5h-4v5h-5v-2h3v-5h4v-5h4v-5h4Z"/>
+<path fill="#ffb053" d="M91 45h4v-5h4v-5h4v5h4v5h4v3H91Z"/>
+<path fill="#442e23" d="M93 51h16v19H93zM99 41h5v5h-5zM118 52h13v10h-13z"/>
+<path fill="#ffd773" d="M119 53h4v7h-4zM125 53h4v7h-4z"/>
+<path fill="#69452d" d="M48 77v-9h4v9zm32 0v-9h4v9zm15 0v-9h4v9z"/>
+<g clip-path="url(#line)">
+<path fill="#212d30" d="M39 65h62v6H39z"/><path fill="#92a3a1" d="M39 66h62v3H39z"/>
+<path class="belt" stroke="#344441" stroke-width="3" stroke-dasharray="2 4" d="M33 68h70"/>
+<use class="log" xlink:href="#timber" x="55" y="57"/><use class="log second" xlink:href="#timber" x="55" y="57"/>
+</g>
+<use xlink:href="#timber" x="26" y="71"/><use xlink:href="#timber" x="24" y="64"/>
+<use xlink:href="#pine" transform="translate(155 79) scale(1.1)"/>
+<g class="worker">
+<path fill="#302e27" d="M107 62h14v8h-2v7h-4v-3h-3v3h-4v-8h-1z"/>
+<path fill="#197183" d="M109 63h10v9h-10z"/><path fill="#ffd498" d="M108 56h10v7h-10zM106 66h3v4h-3zM119 66h3v4h-3z"/>
+<path fill="#513825" d="M109 58h2v2h-2zM114 58h2v2h-2zM117 56h3v5h-3z"/>
+<path fill="#da5015" d="M105 57v-3h3v-4h3v-2h6v2h3v4h2v3z"/>
+<path fill="#ffab24" d="M106 54h15v2h-15zM112 49h3v5h-3z"/>
+</g>
+<g class="coin"><path fill="#a66312" d="M67 36h8v2h2v8h-2v2h-8v-2h-2v-8h2Z"/><path fill="#ffca24" d="M67 37h7v2h2v6h-2v1h-7v-1h-1v-6h1Z"/><path fill="#fff9ba" d="M69 38h3v6h-3zM79 34h2v6h-2zM77 36h6v2h-6z"/></g>
+<path fill="#578445" d="M16 81v-4h2v2h2v-3h2v5zM132 81v-5h2v3h2v-4h2v6zM54 81v-4h2v4Z"/>
+</svg>

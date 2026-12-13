@@ -371,51 +371,133 @@ for (const figure of $$('.curves')) {
     preview.remove();
   }
   function playAd(tile) {
-    if (preview.parentNode === tile) return;
+    if (preview.closest("button") === tile) return;
     stopPreview();
     preview.poster = tile.querySelector('img').src;
     preview.src = tile.dataset.clip;
-    tile.append(preview);
+    tile.querySelector('.ad-image').append(preview);
     preview.play().catch(error => {
-      if (error.name !== 'AbortError' && preview.parentNode === tile) stopPreview();
+      if (error.name !== 'AbortError' && preview.closest('button') === tile) stopPreview();
     });
   }
   preview.addEventListener('ended', stopPreview);
   const tiles = Array.from(mosaic.children);
-  const all = $('.rank-tools button');
+  const all = $('.rank-all');
+  const sound = $('.sound-switch');
+  const instructions = $('.rank-tools span');
+  const click = new Audio(), shuffle = new Audio();
+  sound.addEventListener('click', () => {
+    sound.ariaPressed = String(sound.ariaPressed !== 'true');
+    if (sound.ariaPressed === 'true') {
+      click.src = 'assets/rank-278205.mp3';
+      shuffle.src = 'assets/rank-384698.mp3';
+      playCue(click);
+    }
+  });
+  function playCue(cue) {
+    if (sound.ariaPressed !== 'true') return;
+    cue.currentTime = 0;
+    cue.play().catch(() => {});
+  }
+  let sorting = false;
+  function arrange(ranked) {
+    const order = ranked ? [...tiles].sort((a,b) => a.dataset.rank - b.dataset.rank) : tiles;
+    const before = order.map(tile => tile.getBoundingClientRect());
+    const focus = document.activeElement;
+    sorting = true;
+    mosaic.classList.add('dealt');
+    mosaic.classList.toggle('ranked', ranked);
+    mosaic.append(...order);
+    if (tiles.includes(focus)) focus.focus({preventScroll:true});
+    instructions.textContent = ranked ? 'Ranked by interaction rate.' : 'Tap an ad to reveal its rank.';
+    if (reduced.matches) { sorting = false; return; }
+    const after = order.map(tile => tile.getBoundingClientRect());
+    const moves = order.map((tile,i) => {
+      const x = before[i].left - after[i].left, y = before[i].top - after[i].top;
+      const from = 'translate(' + x + 'px,' + y + 'px)';
+      return tile.animate([
+        {transform:from},
+        {transform:from + ' translateY(-5px) scale(.92)',offset:.18},
+        {transform:'none'}
+      ],{duration:720,delay:i*34,fill:'backwards',easing:'cubic-bezier(.22,.78,.24,1)'}).finished;
+    });
+    Promise.allSettled(moves).then(()=> { sorting = false; });
+  }
   function reveal(tile, show) {
     const text = show ? '#' + tile.dataset.rank : 'Reveal';
     tile.classList.toggle('revealed', show);
     tile.querySelector('.ad-rank').textContent = text;
-    tile.setAttribute('aria-label', (show ? 'Hide rank ' + text + ' for ' : 'Reveal rank for ') + tile.querySelector('img').alt);
+    tile.setAttribute('aria-label', (show ? 'Rank ' + text + '. ' : 'Reveal rank for ') + tile.querySelector('img').alt);
+  }
+  // Fly a coin from the selected ad to the corresponding slot on the meter.
+  function collect(tile) {
+    if (reduced.matches) return;
+    const board = mosaic.parentElement;
+    const token = document.createElement('i');
+    token.className = 'rank-coin';
+    token.setAttribute('aria-hidden','true');
+    const src = tile.getBoundingClientRect();
+    const dst = board.querySelector('.collection i').getBoundingClientRect();
+    const area = board.getBoundingClientRect();
+    const count = tiles.filter(t => t.classList.contains('revealed')).length;
+    const x = src.left + src.width/2, y = src.bottom - 14;
+    const dx = dst.left + (count - .5) * dst.width / tiles.length - x;
+    const dy = dst.top + dst.height/2 - y;
+    token.style.left = (x - area.left - 8) + 'px';
+    token.style.top = (y - area.top - 9) + 'px';
+    board.append(token);
+    token.animate([
+      {transform:'scale(.5)'},
+      {transform:'translateY(-38px) scale(1.2)',offset:.29},
+      {transform:'translate('+dx*.36+'px,'+(dy*.16-40)+'px) scaleX(.44)',offset:.56},
+      {transform:'translate('+dx+'px,'+dy+'px) scale(.45)'}
+    ],{duration:625,easing:'ease-in-out'}).finished.then(()=>token.remove());
   }
   function updateAll() {
-    all.textContent = tiles.every(tile => tile.classList.contains('revealed')) ? 'Reset' : 'Reveal all';
+    const count = tiles.filter(tile => tile.classList.contains('revealed')).length;
+    $('.collection b').textContent = count + '/' + tiles.length;
+    $('.collection').style.setProperty('--found', (count / tiles.length * 100) + '%');
+    all.textContent = count === tiles.length ? 'Reset' : 'Reveal all';
   }
   all.addEventListener('click', () => {
+    if (sorting) return;
     stopPreview();
+    playCue(shuffle);
     const show = tiles.some(tile => !tile.classList.contains('revealed'));
     tiles.forEach(tile => reveal(tile, show));
+    arrange(show);
     updateAll();
   });
   tiles.forEach((tile,i) => {
     tile.style.setProperty('--order', i);
+    tile.style.setProperty('--dx', (2 - (i % 5)) * 8 + 'cqw');
     tile.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'mouse' && !reduced.matches) playAd(tile);
+      if (e.pointerType === 'mouse' && !reduced.matches && !sorting) playAd(tile);
     });
     tile.addEventListener('pointerleave', e => {
-      if (e.pointerType === 'mouse' && preview.parentNode === tile) stopPreview();
+      if (e.pointerType === 'mouse' && preview.closest('button') === tile) stopPreview();
     });
     tile.addEventListener('click', () => {
+      if (sorting) return;
+      if (mosaic.classList.contains('ranked')) {
+        if (preview.closest('button') === tile) stopPreview();
+        else playAd(tile);
+        return;
+      }
+      playCue(click);
       const show = !tile.classList.contains('revealed');
       reveal(tile, show);
+      if (show) collect(tile);
       updateAll();
-      if (show && !reduced.matches) playAd(tile);
+      if (tiles.every(t => t.classList.contains('revealed'))) {
+        stopPreview();
+        arrange(true);
+      } else if (show && !reduced.matches) playAd(tile);
       else stopPreview();
     });
   });
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) mosaic.classList.add('entered');
+    if (entry.isIntersecting) mosaic.parentElement.classList.add('entered');
     else stopPreview();
   }).observe(mosaic);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
