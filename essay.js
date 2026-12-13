@@ -35,13 +35,11 @@ window.addEventListener('load',readPosition);
       won: cut.classList.contains('won')
     }))
   }));
-  // The titles and examples paraphrase the rules. Only the excerpts are verbatim.
+  // The titles and examples paraphrase the rules.
   // Picks are the recorded Clean Dev run choices, mapped to the displayed A/B order.
   const firstMove = {
     version:'v08',
-    title:'Let the player start the action.',
-    heading:'Paused machine waiting for one tap',
-    quote:'It beats running machinery and machine montages.'
+    title:'Let the player start the action.'
   };
   const pairs = [
     {
@@ -56,8 +54,7 @@ window.addEventListener('load',readPosition);
       ],
       rule:{
         version:'v02',
-        title:'Use motion to show the goal.',
-        quote:'A dotted arrow to a build tile in an otherwise calm, still scene is weaker than a scene full of purposeful movement.'
+        title:'Use motion to show the goal.'
       },
       example:'A points to a spot on the ground. B opens on a school of fish swimming past, showing players what they could catch.'
     },
@@ -65,8 +62,7 @@ window.addEventListener('load',readPosition);
       ...examples[1], pick:'B',
       rule:{
         version:'v08',
-        title:'Put resources where players can use them.',
-        quote:'The avatar carries a visible stack of cash or goods. Empty dashed plots or price tiles sit right around them, ideally with a guide arrow.'
+        title:'Put resources where players can use them.'
       },
       example:'Both ads lead to the dock. In B, the character already has cash and a place to spend it.'
     },
@@ -74,8 +70,7 @@ window.addEventListener('load',readPosition);
       ...examples[2], pick:'A',
       rule:{
         version:'v09',
-        title:'Make the first sale possible right away.',
-        quote:'If the avatar is empty-handed, there is no ready transaction.'
+        title:'Make the first sale possible right away.'
       },
       example:'Both ads show a line of customers. Only in A does the player have goods ready for the first customer.'
     },
@@ -151,7 +146,6 @@ window.addEventListener('load',readPosition);
     answered = ready = false;
     playback();
     next.hidden = detail.hidden = note.hidden = true;
-    $('#round-rule details').open = false;
     match.classList.remove('answered','ready');
     $('#round').textContent = counter(round + 1) + ' / ' + counter(pairs.length);
     $('#answer').textContent = 'Loading clips…';
@@ -194,8 +188,6 @@ window.addEventListener('load',readPosition);
     $('#model-pick').textContent = 'Opus picked ' + pair.pick;
     $('#rule-title').textContent = rule.title;
     $('#rule-example').textContent = pair.example;
-    $('#rule-heading').textContent = rule.heading || '';
-    $('#rule-quote').textContent = rule.quote;
     note.hidden = false;
     detail.hidden = !pair.tab;
     if (document.activeElement.matches('#duel button:focus-visible')) next.focus({preventScroll:true});
