@@ -2,7 +2,7 @@
 const $ = q => document.querySelector(q);
 const $$ = q => Array.from(document.querySelectorAll(q));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const ver = i => 'v' + String(i).padStart(2, '0');
+const ver = i => i === 0 ? 'Baseline' : 'Rev ' + i;
 const toc = $$('.contents a');
 let activeSection = -1;
 function readPosition() {
@@ -34,25 +34,26 @@ window.addEventListener('load',readPosition);
       won: cut.classList.contains('won')
     }))
   }));
+  const assetDir = examples[0].clips[0].source.replace(/case-1-2\.mp4.*$/, '');
   // The titles and examples paraphrase the rules.
   // Picks are the recorded Clean Dev run choices, mapped to the displayed A/B order.
   const firstMove = {
-    version:'v08',
+    version:'Revision 8',
     title:'Let the player start the action.'
   };
   const pairs = [
     {
       ...examples[0], rule:firstMove, pick:'A',
-      example:'A leaves the switch for the player to tap. In B, the roller is already turning.'
+      example:'A leaves the switch for the player to tap. In B, the roller is already turning—a trap our agent also fell for until Revision 8.'
     },
     {
       gap:'12.2 pp', pick:'B',
       clips:[
-        {label:'The arrow', source:'assets/playbook/reef-a.mp4#t=0.01'},
-        {label:'The school of fish', source:'assets/playbook/reef-b.mp4#t=0.01', won:true}
+        {label:'The arrow', source:assetDir + 'reef-a.mp4#t=0.01'},
+        {label:'The school of fish', source:assetDir + 'reef-b.mp4#t=0.01', won:true}
       ],
       rule:{
-        version:'v02',
+        version:'Revision 2',
         title:'Use motion to show the goal.'
       },
       example:'A points to a spot on the ground. B opens on a school of fish swimming past, showing players what they could catch.'
@@ -60,7 +61,7 @@ window.addEventListener('load',readPosition);
     {
       ...examples[1], pick:'B',
       rule:{
-        version:'v08',
+        version:'Revision 8',
         title:'Put resources where players can use them.'
       },
       example:'Both ads lead to the dock. In B, the character already has cash and a place to spend it.'
@@ -68,7 +69,7 @@ window.addEventListener('load',readPosition);
     {
       ...examples[2], pick:'A',
       rule:{
-        version:'v09',
+        version:'Revision 9',
         title:'Make the first sale possible right away.'
       },
       example:'Both ads show a line of customers. Only in A does the player have goods ready for the first customer.'
@@ -76,8 +77,8 @@ window.addEventListener('load',readPosition);
     {
       gap:'14.6 pp', rule:firstMove, pick:'A',
       clips:[
-        {label:'The switch', source:'assets/playbook/mill-b.mp4#t=0.01'},
-        {label:'The grinder', source:'assets/playbook/mill-a.mp4#t=0.01', won:true}
+        {label:'The switch', source:assetDir + 'mill-b.mp4#t=0.01'},
+        {label:'The grinder', source:assetDir + 'mill-a.mp4#t=0.01', won:true}
       ],
       example:'The rule failed here. Opus chose A’s switch again, just as in round one. B’s running grinder drew a higher interaction rate.'
     }
@@ -183,10 +184,18 @@ window.addEventListener('load',readPosition);
     next.textContent = round + 1 === pairs.length ? 'Play again ↻' : 'Next pair →';
     next.hidden = false;
     const {rule} = pair;
-    $('#rule-version').textContent = 'Playbook ' + rule.version + ' · Rule summary';
+    $('#rule-version').textContent = 'Playbook · ' + rule.version;
     $('#model-pick').textContent = 'Opus picked ' + pair.pick;
     $('#rule-title').textContent = rule.title;
-    $('#rule-example').textContent = pair.example;
+    const ex = $('#rule-example');
+    ex.textContent = pair.example;
+    if (round + 1 === pairs.length) {
+      ex.append(' ');
+      const link = document.createElement('a');
+      link.href = '#playbook';
+      link.textContent = 'See how the rules evolved ↓';
+      ex.append(link);
+    }
     note.hidden = false;
     if (document.activeElement.matches('#duel button:focus-visible')) next.focus({preventScroll:true});
   }
@@ -207,8 +216,11 @@ for (const figure of $$('.curves')) {
   const grid = figure.querySelector('.viz-grid');
   const output = figure.querySelector('output');
   const compare = figure.dataset.panel === 'compare';
-  const panels = Array.from(grid.querySelectorAll('.panel'), cell => {
+  const seriesNames = figure.id === 'clean-vs-all' ? ['Clean ', 'All '] : ['Opus ', 'Sol '];
+  const panels = Array.from(grid.querySelectorAll('.panel:not(.static-panel)'), cell => {
     const svg = cell.querySelector('svg');
+    const x0 = Number(svg.dataset.x0 || 36);
+    const dx = Number(svg.dataset.dx || 32.2);
     const label = [cell.querySelector('strong'),cell.querySelector('.subhead span')].filter(Boolean).map(e=>e.textContent).join(', ');
     const info = document.createElement('div');
     info.className = 'revision-value';
@@ -218,12 +230,12 @@ for (const figure of $$('.curves')) {
       dot:g.querySelector('.probe'),
       data:g.dataset.values.split(',').map(Number)
     }));
-    return {svg,info,traces,label,precision:Number(cell.dataset.precision)};
+    return {svg,x0,dx,info,traces,label,precision:Number(cell.dataset.precision)};
   });
   let locked = false, current = -1;
   grid.tabIndex = 0;
   grid.setAttribute('role','slider');
-  grid.setAttribute('aria-label',compare?'Compare models by revision':'Compare development sets by revision');
+  grid.setAttribute('aria-label', !compare ? 'Inspect held-out accuracy by revision' : figure.id === 'clean-vs-all' ? 'Compare development sets by revision' : 'Compare models by revision');
   grid.setAttribute('aria-valuemin','0');
   grid.setAttribute('aria-valuemax','10');
   function inspect(i) {
@@ -237,13 +249,13 @@ for (const figure of $$('.curves')) {
       label.textContent=ver(i);
       p.info.append(label);
       const scores=[];
-      p.svg.querySelector('.hairline').setAttribute('transform','translate('+(36+i*32.2)+',0)');
+      p.svg.querySelector('.hairline').setAttribute('transform','translate('+(p.x0+i*p.dx)+',0)');
       for(const [j,trace] of p.traces.entries()){
         const dot = trace.points[i];
         for(const attr of ['cx','cy'])trace.dot.setAttribute(attr,dot.getAttribute(attr));
         const value = document.createElement('b');
         value.className = trace.dot.parentElement.classList.contains('amber')?'amber':'blue';
-        value.textContent = (compare?(j?'Sol ':'Opus '):'')+trace.data[i].toFixed(p.precision)+'%';
+        value.textContent = (compare?seriesNames[j]:'')+trace.data[i].toFixed(p.precision)+'%';
         p.info.append(value);
         scores.push(value.textContent);
       }
@@ -262,10 +274,10 @@ for (const figure of $$('.curves')) {
       line.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:1000,easing:'ease-out'});
     }
   }
-  for(const {svg} of panels){
+  for(const {svg,x0,dx} of panels){
     const index = e => {
       const x = new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
-      return Math.min(10,Math.max(0,Math.round((x-36)/32.2)));
+      return Math.min(10,Math.max(0,Math.round((x-x0)/dx)));
     };
     svg.addEventListener('pointermove', e=>{
       if(!locked && e.pointerType!=='touch' && index(e)!==current) inspect(index(e));
@@ -369,7 +381,24 @@ for (const figure of $$('.curves')) {
     });
   }
   preview.addEventListener('ended', stopPreview);
-  Array.from(mosaic.children).forEach((tile,i) => {
+  const tiles = Array.from(mosaic.children);
+  const all = $('.rank-tools button');
+  function reveal(tile, show) {
+    const text = show ? '#' + tile.dataset.rank : 'Reveal';
+    tile.classList.toggle('revealed', show);
+    tile.querySelector('.ad-rank').textContent = text;
+    tile.setAttribute('aria-label', (show ? 'Hide rank ' + text + ' for ' : 'Reveal rank for ') + tile.querySelector('img').alt);
+  }
+  function updateAll() {
+    all.textContent = tiles.every(tile => tile.classList.contains('revealed')) ? 'Reset' : 'Reveal all';
+  }
+  all.addEventListener('click', () => {
+    stopPreview();
+    const show = tiles.some(tile => !tile.classList.contains('revealed'));
+    tiles.forEach(tile => reveal(tile, show));
+    updateAll();
+  });
+  tiles.forEach((tile,i) => {
     tile.style.setProperty('--order', i);
     tile.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse' && !reduced.matches) playAd(tile);
@@ -377,7 +406,13 @@ for (const figure of $$('.curves')) {
     tile.addEventListener('pointerleave', e => {
       if (e.pointerType === 'mouse' && preview.parentNode === tile) stopPreview();
     });
-    tile.addEventListener('click', () => preview.parentNode === tile ? stopPreview() : playAd(tile));
+    tile.addEventListener('click', () => {
+      const show = !tile.classList.contains('revealed');
+      reveal(tile, show);
+      updateAll();
+      if (show && !reduced.matches) playAd(tile);
+      else stopPreview();
+    });
   });
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) mosaic.classList.add('entered');
