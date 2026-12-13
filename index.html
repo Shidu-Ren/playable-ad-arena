@@ -40,11 +40,12 @@
 <article>
 <section id="overview">
 <div class="overview-copy"><h2>TL;DR</h2>
-      <p>Guessing which playable ad will win is usually a coin flip. We had an AI agent rewrite a plain-text Playbook against live FunPlus campaign logs until the Playbook could call the winner:</p>
-      <ul><li><strong>45% → 77% held-out accuracy.</strong> Ten Playbook edits took Opus 5.5 from below a coin flip to 77% on unseen ad pairs.</li>
-<li><strong>About four hours of compute.</strong> The full Playbook search and validation ran on standard API calls, with no retraining and no custom infrastructure.</li>
-<li><strong>Cleaner beat larger.</strong> Filtering out noisy pairs cut evaluation volume by 44% and improved generalization.</li>
-<li><strong>A Playbook the team keeps.</strong> Each one-off ad test becomes a written rule designers can reuse.</li></ul>
+      <p>Creative teams can produce more ad variants than they can afford to test. OpenRSI partnered with FunPlus to explore how AI agents could turn historical campaign data into a self-improving Playbook for ad creative decisions.</p>
+      <ul>
+        <li><strong>Pre-launch Ad Selection.</strong> Opus 5.5’s accuracy in predicting which of two playable ads had a higher interaction rate rose from 45% to 77% on held-out data.</li>
+        <li><strong>Creative Design Guidance.</strong> The agent identified recurring patterns across successful ads and translated them into design principles that creative teams can reuse and test.</li>
+        <li><strong>Time Efficiency.</strong> The agent completed ten iterations of error analysis, hypothesis testing, and Playbook refinement in about four hours, using an off-the-shelf model without additional training.</li>
+      </ul>
     </div>
 </section>
 <section id="intro"><h2>Introduction</h2>
